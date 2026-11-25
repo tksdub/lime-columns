@@ -57,10 +57,11 @@ final class SearchClause
         return (string) $wpdb->prepare(
             "EXISTS (SELECT 1 FROM {$wpdb->postmeta} rm JOIN {$table} r ON ("
             . "rm.meta_value = CAST(r.{$idCol} AS CHAR)"
-            . " OR rm.meta_value LIKE CONCAT('%%\"', r.{$idCol}, '\"%%')"
-            . " OR rm.meta_value LIKE CONCAT('%%;i:', r.{$idCol}, ';%%'))"
+            . " OR rm.meta_value LIKE CONCAT(%s, r.{$idCol}, %s)"
+            . " OR rm.meta_value LIKE CONCAT(%s, r.{$idCol}, %s))"
             . " WHERE rm.post_id = {$wpdb->posts}.ID AND rm.meta_key = %s AND {$cond})", // phpcs:ignore
-            ...array_merge([$metaKey], array_fill(0, $n, $like))
+            // シリアライズ配列の中の ID（文字列 "123" と整数 i:123;）を挟むワイルドカードと、メタキー・検索語。
+            ...array_merge(['%"', '"%', '%;i:', ';%', $metaKey], array_fill(0, $n, $like))
         );
     }
 }

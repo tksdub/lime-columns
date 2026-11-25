@@ -15,7 +15,7 @@ final class ProductListScreen extends PostListScreen
         return [
             'thumb' => __('Image', 'lime-columns'),
             'name' => __('Product name', 'lime-columns'),
-            'date' => __('Date', 'default'),
+            'date' => __('Date', 'lime-columns'),
         ];
     }
 }

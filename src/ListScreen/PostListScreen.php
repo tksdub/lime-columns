@@ -43,14 +43,14 @@ class PostListScreen extends WpQueryListScreen
     public function nativeColumns(): array
     {
         $pt = $this->postType->name;
-        $cols = ['title' => __('Title', 'default')];
+        $cols = ['title' => __('Title', 'lime-columns')];
         if (post_type_supports($pt, 'author')) {
-            $cols['author'] = __('Author', 'default');
+            $cols['author'] = __('Author', 'lime-columns');
         }
         if (post_type_supports($pt, 'comments')) {
-            $cols['comments'] = __('Comments', 'default');
+            $cols['comments'] = __('Comments', 'lime-columns');
         }
-        $cols['date'] = __('Date', 'default');
+        $cols['date'] = __('Date', 'lime-columns');
         return $cols;
     }
 

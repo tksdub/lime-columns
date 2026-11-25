@@ -107,7 +107,7 @@ final class SearchFeature implements Feature
     private function requestedScope(array $names): string
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- 表示条件の読み取りのみ
-        $v = isset($_GET[self::PARAM]) && is_string($_GET[self::PARAM]) ? wp_unslash($_GET[self::PARAM]) : '';
+        $v = isset($_GET[self::PARAM]) && is_string($_GET[self::PARAM]) ? sanitize_text_field(wp_unslash($_GET[self::PARAM])) : '';
         if ($v === self::SCOPE_NATIVE) {
             return $v;
         }

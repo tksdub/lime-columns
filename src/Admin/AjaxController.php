@@ -43,10 +43,10 @@ final class AjaxController
     private function dispatch(string $method): void
     {
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Sorry, you are not allowed to do that.', 'default')], 403);
+            wp_send_json_error(['message' => __('Sorry, you are not allowed to do that.', 'lime-columns')], 403);
         }
         if (!check_ajax_referer(self::NONCE, '_ajax_nonce', false)) {
-            wp_send_json_error(['message' => __('The link you followed has expired.', 'default')], 403);
+            wp_send_json_error(['message' => __('The link you followed has expired.', 'lime-columns')], 403);
         }
         $result = $this->$method($this->input());
         if ($result instanceof \WP_Error) {
@@ -66,10 +66,11 @@ final class AjaxController
         // phpcs:disable WordPress.Security.NonceVerification.Missing -- dispatch() で検証済み
         $in = [];
         if (isset($_POST['payload']) && is_string($_POST['payload'])) {
-            $decoded = json_decode(wp_unslash($_POST['payload']), true);
+            // JSON 文字列はそのままデコードし、中の各値は保存時（saveScreen）に項目ごとにサニタイズする。
+            $decoded = json_decode(wp_unslash($_POST['payload']), true); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             $in = is_array($decoded) ? $decoded : [];
         }
-        $key = isset($_POST['key']) && is_string($_POST['key']) ? wp_unslash($_POST['key']) : '';
+        $key = isset($_POST['key']) && is_string($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
         $in['key'] = preg_match('/^[a-zA-Z0-9_:\-]+$/', $key) === 1 ? $key : '';
         // phpcs:enable
         return $in;

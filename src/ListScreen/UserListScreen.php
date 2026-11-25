@@ -11,8 +11,8 @@ use LimeColumns\Contracts\ListScreen;
 final class UserListScreen implements ListScreen
 {
     public function key(): string { return 'user'; }
-    public function label(): string { return __('Users', 'default'); }
-    public function group(): string { return __('Users', 'default'); }
+    public function label(): string { return __('Users', 'lime-columns'); }
+    public function group(): string { return __('Users', 'lime-columns'); }
     public function objectType(): string { return 'user'; }
 
     public function capability(): string { return 'list_users'; }
@@ -81,7 +81,7 @@ final class UserListScreen implements ListScreen
 
     public function nativeColumns(): array
     {
-        return ['username' => __('Username', 'default'), 'name' => __('Name', 'default'), 'email' => __('Email', 'default'), 'role' => __('Role', 'default'), 'posts' => __('Posts', 'default')];
+        return ['username' => __('Username', 'lime-columns'), 'name' => __('Name', 'lime-columns'), 'email' => __('Email', 'lime-columns'), 'role' => __('Role', 'lime-columns'), 'posts' => __('Posts', 'lime-columns')];
     }
 
     public function exportIds(array $request): array

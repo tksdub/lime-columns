@@ -44,8 +44,6 @@ final class Plugin
         $this->c = new Container();
         $this->registerServices();
 
-        load_plugin_textdomain('lime-columns', false, dirname(plugin_basename(LIME_COLUMNS_FILE)) . '/languages');
-
         if (is_admin()) {
             Schema::maybeUpgrade();
         }

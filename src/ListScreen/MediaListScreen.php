@@ -10,8 +10,8 @@ namespace LimeColumns\ListScreen;
 final class MediaListScreen extends WpQueryListScreen
 {
     public function key(): string { return 'media'; }
-    public function label(): string { return __('Media Library', 'default'); }
-    public function group(): string { return __('Media', 'default'); }
+    public function label(): string { return __('Media Library', 'lime-columns'); }
+    public function group(): string { return __('Media', 'lime-columns'); }
     public function objectType(): string { return 'media'; }
 
     public function capability(): string { return 'upload_files'; }
@@ -36,11 +36,11 @@ final class MediaListScreen extends WpQueryListScreen
 
     public function nativeColumns(): array
     {
-        $cols = ['title' => __('File', 'default'), 'author' => __('Author', 'default'), 'parent' => __('Uploaded to', 'default')];
+        $cols = ['title' => __('File', 'lime-columns'), 'author' => __('Author', 'lime-columns'), 'parent' => __('Uploaded to', 'lime-columns')];
         if (post_type_supports('attachment', 'comments')) {
-            $cols['comments'] = __('Comments', 'default');
+            $cols['comments'] = __('Comments', 'lime-columns');
         }
-        $cols['date'] = __('Date', 'default');
+        $cols['date'] = __('Date', 'lime-columns');
         return $cols;
     }
 

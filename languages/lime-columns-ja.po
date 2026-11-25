@@ -4,15 +4,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Lime Columns 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lime-columns\n"
+"POT-Creation-Date: 2026-11-25T11:51:08+00:00\n"
+"PO-Revision-Date: 2026-11-14 16:00+0900\n"
 "Last-Translator: LimeColumns contributors\n"
 "Language-Team: Japanese\n"
 "Language: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T05:18:09+00:00\n"
-"PO-Revision-Date: 2026-11-14 16:00+0900\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lime-columns\n"
 
@@ -28,8 +28,12 @@ msgstr ""
 
 #. Description of the plugin
 #: lime-columns.php
-msgid "A standalone plugin to freely configure the columns of admin list tables. Also works with the native search box. Made in Japan."
-msgstr "管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。純正の検索窓にも対応。日本産プラグイン。"
+msgid ""
+"A standalone plugin to freely configure the columns of admin list tables. "
+"Also works with the native search box. Made in Japan."
+msgstr ""
+"管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。純"
+"正の検索窓にも対応。日本産プラグイン。"
 
 #. Author of the plugin
 #: lime-columns.php
@@ -41,8 +45,15 @@ msgstr ""
 msgid "https://lime.co.jp"
 msgstr ""
 
-#: src/Admin/AjaxController.php:94
-#: src/Admin/AjaxController.php:126
+#: src/Admin/AjaxController.php:46
+msgid "Sorry, you are not allowed to do that."
+msgstr "この操作を実行する権限がありません。"
+
+#: src/Admin/AjaxController.php:49
+msgid "The link you followed has expired."
+msgstr "リンクの有効期限が切れています。ページを再読み込みしてください。"
+
+#: src/Admin/AjaxController.php:94 src/Admin/AjaxController.php:126
 msgid "Unknown list screen"
 msgstr "不明な一覧画面です。"
 
@@ -345,8 +356,7 @@ msgstr "本文"
 msgid "Word limit"
 msgstr "単語数の上限"
 
-#: src/Column/Types/Post/Taxonomy.php:14
-#: src/Column/Types/Post/Taxonomy.php:22
+#: src/Column/Types/Post/Taxonomy.php:14 src/Column/Types/Post/Taxonomy.php:22
 msgid "Taxonomy"
 msgstr "タクソノミー"
 
@@ -358,23 +368,27 @@ msgstr "アイキャッチ画像"
 msgid "Image size"
 msgstr "画像サイズ"
 
-#: src/Column/Types/Post/Title.php:9
+#: src/Column/Types/Post/Title.php:9 src/ListScreen/PostListScreen.php:46
 msgid "Title"
 msgstr "タイトル"
 
 #: src/Column/Types/User/NativeUserColumn.php:29
+#: src/ListScreen/UserListScreen.php:84
 msgid "Username"
 msgstr "ユーザー名"
 
 #: src/Column/Types/User/NativeUserColumn.php:30
+#: src/ListScreen/UserListScreen.php:84
 msgid "Name"
 msgstr "名前"
 
 #: src/Column/Types/User/NativeUserColumn.php:31
+#: src/ListScreen/UserListScreen.php:84
 msgid "Email"
 msgstr "メールアドレス"
 
 #: src/Column/Types/User/NativeUserColumn.php:32
+#: src/ListScreen/UserListScreen.php:84
 msgid "Role"
 msgstr "ロール"
 
@@ -418,6 +432,14 @@ msgstr "検索対象: すべて"
 msgid "Standard (title, content)"
 msgstr "標準（タイトル・本文）"
 
+#: src/Formatter/Format.php:25
+msgid "from now"
+msgstr "後"
+
+#: src/Formatter/Format.php:25
+msgid "ago"
+msgstr "前"
+
 #: src/Integrations/Acf/AcfFieldColumn.php:19
 #: src/Integrations/Acf/AcfFieldColumn.php:33
 msgid "ACF field"
@@ -459,15 +481,44 @@ msgstr "商品タイプ"
 msgid "Featured"
 msgstr "おすすめ"
 
-#: src/Integrations/WooCommerce/ProductListScreen.php:14
+#: src/Integrations/WooCommerce/ProductListScreen.php:16
 #: src/Integrations/WooCommerce/ProductNativeColumn.php:21
 msgid "Image"
 msgstr "画像"
 
-#: src/Integrations/WooCommerce/ProductListScreen.php:15
+#: src/Integrations/WooCommerce/ProductListScreen.php:17
 #: src/Integrations/WooCommerce/ProductNativeColumn.php:21
 msgid "Product name"
 msgstr "商品名"
+
+#: src/Integrations/WooCommerce/ProductListScreen.php:18
+#: src/ListScreen/MediaListScreen.php:43 src/ListScreen/PostListScreen.php:53
+msgid "Date"
+msgstr "日付"
+
+#: src/ListScreen/MediaListScreen.php:13
+msgid "Media Library"
+msgstr "メディアライブラリ"
+
+#: src/ListScreen/MediaListScreen.php:14
+msgid "Media"
+msgstr "メディア"
+
+#: src/ListScreen/MediaListScreen.php:39
+msgid "File"
+msgstr "ファイル"
+
+#: src/ListScreen/MediaListScreen.php:39 src/ListScreen/PostListScreen.php:48
+msgid "Author"
+msgstr "投稿者"
+
+#: src/ListScreen/MediaListScreen.php:39
+msgid "Uploaded to"
+msgstr "添付先"
+
+#: src/ListScreen/MediaListScreen.php:41 src/ListScreen/PostListScreen.php:51
+msgid "Comments"
+msgstr "コメント"
 
 #: src/ListScreen/PostListScreen.php:19
 msgid "ACF menu"
@@ -477,6 +528,19 @@ msgstr "ACFメニュー"
 msgid "Post types"
 msgstr "投稿タイプ"
 
-#: src/Plugin.php:106
-msgid "Admin Columns Pro is active, so Lime Columns is not applied to list screens. Deactivate it to switch over (settings and the importer remain available)."
-msgstr "Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。切り替えるには Admin Columns Pro を無効化してください（設定画面とインポート機能は引き続き使えます）。"
+#: src/ListScreen/UserListScreen.php:14 src/ListScreen/UserListScreen.php:15
+msgid "Users"
+msgstr "ユーザー"
+
+#: src/ListScreen/UserListScreen.php:84
+msgid "Posts"
+msgstr "投稿"
+
+#: src/Plugin.php:104
+msgid ""
+"Admin Columns Pro is active, so Lime Columns is not applied to list screens. "
+"Deactivate it to switch over (settings and the importer remain available)."
+msgstr ""
+"Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。"
+"切り替えるには Admin Columns Pro を無効化してください（設定画面とインポート機"
+"能は引き続き使えます）。"

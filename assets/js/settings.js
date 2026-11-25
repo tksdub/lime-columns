@@ -1,5 +1,5 @@
 // LimeColumns 設定UI（ビルド不要のESモジュール / 依存なし）
-const boot = JSON.parse(document.getElementById('lime-columns-boot').textContent);
+const boot = JSON.parse(document.getElementById('lime-columns-app').dataset.boot);
 const t = (s) => boot.i18n[s] ?? s;
 const root = document.getElementById('lime-columns-app');
 

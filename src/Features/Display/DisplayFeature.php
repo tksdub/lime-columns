@@ -25,7 +25,7 @@ final class DisplayFeature implements Feature
                 }
                 return $ctx->type($col)?->render($col, $id);
             });
-            add_action('admin_head', fn () => $this->printWidths($ctx));
+            add_action('admin_enqueue_scripts', fn () => $this->enqueueWidths($ctx));
         });
     }
 
@@ -85,16 +85,20 @@ final class DisplayFeature implements Feature
         }
     }
 
-    private function printWidths(Context $ctx): void
+    /** 列幅の CSS を、中身のないスタイルハンドルのインライン CSS として出力する。 */
+    private function enqueueWidths(Context $ctx): void
     {
         $css = '';
         foreach ($ctx->set->columns as $col) {
-            if ($col->width !== '' && is_numeric($col->width)) {
-                $css .= sprintf('.wp-list-table th.column-%s,.wp-list-table td.column-%1$s{width:%s%s}', esc_attr($col->name), (float) $col->width, $col->widthUnit);
+            // CSS のセレクタに使えない列名は、対象外にする。
+            if ($col->width !== '' && is_numeric($col->width) && preg_match('/^[A-Za-z0-9_\-]+$/', $col->name)) {
+                $css .= sprintf('.wp-list-table th.column-%1$s,.wp-list-table td.column-%1$s{width:%2$s%3$s}', $col->name, (float) $col->width, $col->widthUnit === 'px' ? 'px' : '%');
             }
         }
         if ($css !== '') {
-            echo '<style id="lime-columns-widths">' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput
+            wp_register_style('lime-columns-widths', false, [], LIME_COLUMNS_VERSION);
+            wp_enqueue_style('lime-columns-widths');
+            wp_add_inline_style('lime-columns-widths', $css);
         }
     }
 }
