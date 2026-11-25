@@ -13,6 +13,7 @@ use LimeColumns\Contracts\Feature;
 use LimeColumns\Contracts\Integration;
 use LimeColumns\Features;
 use LimeColumns\Integrations\Acf\AcfIntegration;
+use LimeColumns\Integrations\WooCommerce\WooCommerceIntegration;
 use LimeColumns\ListScreen\ListScreenRegistry;
 use LimeColumns\Storage\ColumnSetRepository;
 use LimeColumns\Storage\Schema;
@@ -109,18 +110,19 @@ final class Plugin
     private function registerServices(): void
     {
         $this->c->set('repository', static fn () => new ColumnSetRepository());
-        $this->c->set('screens', static fn () => new ListScreenRegistry());
+        $this->c->set('integrations', static function (): array {
+            /** @var Integration[] $all */
+            $all = apply_filters('lime_columns/integrations', [new AcfIntegration(), new WooCommerceIntegration()]);
+            return array_values(array_filter($all, static fn (Integration $i) => $i->available()));
+        });
+        $this->c->set('screens', static fn (Container $c) => new ListScreenRegistry($c->get('integrations')));
         $this->c->set('types', function () {
             $r = new ColumnRegistry();
             foreach ($this->builtinTypes() as $t) {
                 $r->add($t);
             }
-            /** @var Integration[] $integrations */
-            $integrations = apply_filters('lime_columns/integrations', [new AcfIntegration()]);
-            foreach ($integrations as $i) {
-                if ($i->available()) {
-                    $i->register($r);
-                }
+            foreach ($this->c->get('integrations') as $i) {
+                $i->register($r);
             }
             do_action('lime_columns/register_column_types', $r);
             return $r;

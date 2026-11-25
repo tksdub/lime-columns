@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T09:28:59+00:00\n"
+"POT-Creation-Date: 2026-11-17T05:18:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lime-columns\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: lime-columns.php
-msgid "Takuma Shigematsu"
+msgid "Takuma Shigematsu@Lime"
 msgstr ""
 
 #. Author URI of the plugin
@@ -227,7 +227,7 @@ msgstr ""
 #: src/Column/Types/Common/CustomField.php:28
 #: src/Column/Types/Post/PostField.php:53
 #: src/Column/Types/User/UserField.php:40
-#: src/Integrations/Acf/AcfFieldColumn.php:34
+#: src/Integrations/Acf/AcfFieldColumn.php:35
 msgid "Date format"
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 #: src/Column/Types/Post/LatestComment.php:21
 #: src/Column/Types/Post/PostField.php:55
 #: src/Column/Types/User/UserField.php:42
-#: src/Integrations/Acf/AcfFieldColumn.php:36
+#: src/Integrations/Acf/AcfFieldColumn.php:37
 msgid "PHP date format"
 msgstr ""
 
@@ -244,12 +244,14 @@ msgid "Word limit (0 = none)"
 msgstr ""
 
 #: src/Column/Types/Common/CustomField.php:70
-#: src/Integrations/Acf/AcfFieldColumn.php:125
+#: src/Integrations/Acf/AcfFieldColumn.php:155
+#: src/Integrations/WooCommerce/ProductField.php:81
 msgid "Yes"
 msgstr ""
 
 #: src/Column/Types/Common/CustomField.php:70
-#: src/Integrations/Acf/AcfFieldColumn.php:125
+#: src/Integrations/Acf/AcfFieldColumn.php:155
+#: src/Integrations/WooCommerce/ProductField.php:81
 msgid "No"
 msgstr ""
 
@@ -414,13 +416,55 @@ msgstr ""
 msgid "Standard (title, content)"
 msgstr ""
 
-#: src/Integrations/Acf/AcfFieldColumn.php:18
-#: src/Integrations/Acf/AcfFieldColumn.php:32
+#: src/Integrations/Acf/AcfFieldColumn.php:19
+#: src/Integrations/Acf/AcfFieldColumn.php:33
 msgid "ACF field"
 msgstr ""
 
-#: src/Integrations/Acf/AcfFieldColumn.php:33
+#: src/Integrations/Acf/AcfFieldColumn.php:34
 msgid "Repeater sub field key"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:28
+msgid "Price"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:29
+msgid "Regular price"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:30
+msgid "Sale price"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:31
+msgid "SKU"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:32
+msgid "Stock quantity"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:33
+msgid "Stock status"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:34
+msgid "Product type"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductField.php:35
+msgid "Featured"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductListScreen.php:14
+#: src/Integrations/WooCommerce/ProductNativeColumn.php:21
+msgid "Image"
+msgstr ""
+
+#: src/Integrations/WooCommerce/ProductListScreen.php:15
+#: src/Integrations/WooCommerce/ProductNativeColumn.php:21
+msgid "Product name"
 msgstr ""
 
 #: src/ListScreen/PostListScreen.php:19
@@ -431,6 +475,6 @@ msgstr ""
 msgid "Post types"
 msgstr ""
 
-#: src/Plugin.php:105
+#: src/Plugin.php:106
 msgid "Admin Columns Pro is active, so Lime Columns is not applied to list screens. Deactivate it to switch over (settings and the importer remain available)."
 msgstr ""

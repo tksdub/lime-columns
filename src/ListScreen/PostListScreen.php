@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace LimeColumns\ListScreen;
 
 /** 投稿タイプ別の投稿一覧（edit.php?post_type=...）。 */
-final class PostListScreen extends WpQueryListScreen
+class PostListScreen extends WpQueryListScreen
 {
     public function __construct(private readonly \WP_Post_Type $postType)
     {

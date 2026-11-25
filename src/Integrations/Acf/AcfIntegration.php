@@ -19,4 +19,6 @@ final class AcfIntegration implements Integration
     {
         $types->add(new AcfFieldColumn('post'))->add(new AcfFieldColumn('user'));
     }
+
+    public function listScreens(array $screens): array { return $screens; }
 }

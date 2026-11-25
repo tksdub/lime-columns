@@ -13,4 +13,11 @@ interface Integration
     public function available(): bool;
 
     public function register(ColumnRegistry $types): void;
+
+    /**
+     * 一覧画面の定義を差し替え・追加する（標準列が特殊なプラグイン向け）。不要ならそのまま返す。
+     * @param list<ListScreen> $screens
+     * @return list<ListScreen>
+     */
+    public function listScreens(array $screens): array;
 }
