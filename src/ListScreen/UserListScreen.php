@@ -3,9 +3,12 @@ declare(strict_types=1);
 
 namespace LimeColumns\ListScreen;
 
+use LimeColumns\Formatter\Format;
 use LimeColumns\Support\MetaSort;
 
 use LimeColumns\Contracts\ListScreen;
+
+defined('ABSPATH') || exit;
 
 /** ユーザー一覧（users.php）。 */
 final class UserListScreen implements ListScreen
@@ -25,7 +28,7 @@ final class UserListScreen implements ListScreen
     {
         add_filter('manage_users_custom_column', static function ($output, $column, $userId) use ($render) {
             $html = $render((string) $column, (int) $userId);
-            return $html ?? $output;
+            return $html === null ? $output : wp_kses($html, Format::allowedHtml());
         }, 10, 3);
     }
 

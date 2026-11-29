@@ -6,6 +6,8 @@ namespace LimeColumns\Column;
 use LimeColumns\Contracts\ColumnType;
 use LimeColumns\Contracts\ListScreen;
 
+defined('ABSPATH') || exit;
+
 final class ColumnRegistry
 {
     /** @var array<string, ColumnType> */

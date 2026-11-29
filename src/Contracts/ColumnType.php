@@ -5,6 +5,8 @@ namespace LimeColumns\Contracts;
 
 use LimeColumns\Column\Column;
 
+defined('ABSPATH') || exit;
+
 /** 列タイプ（状態を持たない定義）。列の実体は Column（設定値）。 */
 interface ColumnType
 {

@@ -7,6 +7,8 @@ use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
 
+defined('ABSPATH') || exit;
+
 /** ユーザーテーブルの単純なプロパティ（ID・登録日・URL・表示名）。 */
 final class UserField extends AbstractColumnType
 {

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns\Column;
 
+defined('ABSPATH') || exit;
+
 /** 列の設定値オブジェクト。型固有の設定は $settings に入る。 */
 final class Column
 {

@@ -3,10 +3,24 @@ declare(strict_types=1);
 
 namespace LimeColumns\Formatter;
 
+defined('ABSPATH') || exit;
+
 /** 値整形の共通ヘルパ。列タイプから合成して使う。 */
 final class Format
 {
     public const EMPTY_HTML = '<span class="lime-empty" aria-hidden="true">&ndash;</span>';
+
+    /**
+     * セルの出力時に wp_kses() へ渡す許可リスト。投稿本文の許可リストに、価格表示で使う要素を加える。
+     * @return array<string,array<string,mixed>>
+     */
+    public static function allowedHtml(): array
+    {
+        $allowed = wp_kses_allowed_html('post');
+        $allowed['bdi'] = [];
+        $allowed['span'] = ($allowed['span'] ?? []) + ['translate' => true];
+        return $allowed;
+    }
 
     /**
      * @param string $mode wp|custom|diff|acf

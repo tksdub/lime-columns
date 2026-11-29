@@ -8,7 +8,11 @@ use LimeColumns\Container;
 use LimeColumns\Context;
 use LimeColumns\Contracts\ColumnType;
 use LimeColumns\Contracts\Feature;
+use LimeColumns\Contracts\RestrictedSearch;
 use LimeColumns\ListScreen\WpQueryListScreen;
+use LimeColumns\Support\SearchClause;
+
+defined('ABSPATH') || exit;
 
 /**
  * 一覧の検索を、検索対象に指定した列（メタ値・投稿者名・タクソノミー名など）へ拡張する。現状は投稿一覧・メディア一覧（WP_Query の画面）のみ。
@@ -61,7 +65,7 @@ final class SearchFeature implements Feature
                 if ($term === '') {
                     return;
                 }
-                $cb = static function (string $search, \WP_Query $query) use (&$cb, $q, $active, $only, $term): string {
+                $cb = static function (string $search, \WP_Query $query) use (&$cb, $q, $ctx, $active, $only, $term): string {
                     if ($query !== $q || trim($search) === '') {
                         return $search;
                     }
@@ -73,17 +77,20 @@ final class SearchFeature implements Feature
                     }
                     $keys = array_values(array_unique($keys));
                     $extra = [];
+                    // 投稿一覧では、中身を閲覧できない投稿をメタ値の検索の対象にしない（メディアの一覧は、全件が見える仕様のため対象外）。
+                    $limit = $ctx->screen->objectType() === 'post' ? SearchClause::viewableContent(substr($ctx->screen->key(), strlen('post:'))) : '';
+                    $restrict = static fn (string $sql): string => $limit === '' ? $sql : "({$limit} AND {$sql})";
                     if ($keys) {
                         $in = implode(',', array_fill(0, count($keys), '%s'));
                         $like = '%' . $wpdb->esc_like($term) . '%';
-                        $extra[] = $wpdb->prepare(
+                        $extra[] = $restrict((string) $wpdb->prepare(
                             "EXISTS (SELECT 1 FROM {$wpdb->postmeta} lm WHERE lm.post_id = {$wpdb->posts}.ID AND lm.meta_key IN ($in) AND lm.meta_value LIKE %s)", // phpcs:ignore
                             ...array_merge($keys, [$like])
-                        );
+                        ));
                     }
                     foreach ($active as $t) {
                         if (($clause = $t['type']->searchClause($t['col'], $term)) !== null) {
-                            $extra[] = $clause;
+                            $extra[] = $t['type'] instanceof RestrictedSearch ? $restrict($clause) : $clause;
                         }
                     }
                     if (!$extra) {

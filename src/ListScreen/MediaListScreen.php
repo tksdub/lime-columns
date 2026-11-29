@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace LimeColumns\ListScreen;
 
+use LimeColumns\Formatter\Format;
+
+defined('ABSPATH') || exit;
+
 /**
  * メディアライブラリの「リスト表示」（upload.php?mode=list）。
  * グリッド表示には列がないため、対象外（WordPress の仕様）。
@@ -29,7 +33,7 @@ final class MediaListScreen extends WpQueryListScreen
         add_action('manage_media_custom_column', static function ($column, $postId) use ($render): void {
             $html = $render((string) $column, (int) $postId);
             if ($html !== null) {
-                echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- 列タイプ側でエスケープ済み
+                echo wp_kses($html, Format::allowedHtml());
             }
         }, 10, 2);
     }
@@ -50,6 +54,7 @@ final class MediaListScreen extends WpQueryListScreen
             'post_type' => 'attachment',
             'post_status' => ['inherit', 'private'],
             'fields' => 'ids',
+            'perm' => 'readable',
             'posts_per_page' => -1,
             'no_found_rows' => true,
             'lime_columns_list' => $this->key(),
@@ -75,7 +80,7 @@ final class MediaListScreen extends WpQueryListScreen
         if ($args['orderby'] === '') {
             unset($args['orderby'], $args['order']);
         }
-        return array_map('intval', (new \WP_Query($args))->posts);
+        return $this->readableIds((new \WP_Query($args))->posts);
     }
 
     public function attachToolbar(callable $print): void

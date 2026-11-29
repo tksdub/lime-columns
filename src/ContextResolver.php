@@ -7,6 +7,8 @@ use LimeColumns\Column\ColumnRegistry;
 use LimeColumns\ListScreen\ListScreenRegistry;
 use LimeColumns\Storage\ColumnSetRepository;
 
+defined('ABSPATH') || exit;
+
 /** 画面 or キーから、適用すべき Context を解決する（未設定・無効・権限外は null）。 */
 final class ContextResolver
 {

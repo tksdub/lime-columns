@@ -6,6 +6,9 @@ namespace LimeColumns\Column\Types\Post;
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
+use LimeColumns\Support\Access;
+
+defined('ABSPATH') || exit;
 
 /** 最新コメントの日時・投稿者・本文を表示。並び替えは最新コメント日時のサブクエリで行う。 */
 final class LatestComment extends AbstractColumnType
@@ -32,6 +35,9 @@ final class LatestComment extends AbstractColumnType
 
     public function value(Column $column, int $id): string
     {
+        if (!Access::canViewContent($id)) {
+            return '';
+        }
         $c = get_comments(['post_id' => $id, 'number' => 1, 'status' => 'approve', 'orderby' => 'comment_date_gmt', 'order' => 'DESC']);
         if (!$c) {
             return '';

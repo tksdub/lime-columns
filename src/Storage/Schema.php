@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns\Storage;
 
+defined('ABSPATH') || exit;
+
 /** テーブル作成とマイグレーション。DBバージョンで差分適用する。 */
 final class Schema
 {

@@ -5,10 +5,12 @@ namespace LimeColumns\Admin;
 
 use LimeColumns\Column\Column;
 use LimeColumns\Container;
-use LimeColumns\Contracts\ColumnType;
 use LimeColumns\Contracts\ListScreen;
 use LimeColumns\Integrations\Acf\AcfFieldColumn;
 use LimeColumns\Storage\ColumnSet;
+use LimeColumns\Support\ColumnSanitizer;
+
+defined('ABSPATH') || exit;
 
 /**
  * 設定UI用の通信（admin-ajax.php / wp_ajax_*）。manage_options 権限と nonce が必須。
@@ -148,18 +150,7 @@ final class AjaxController
                 $name = 'c' . substr(md5(uniqid('', true)), 0, 10);
             }
             $seen[$name] = true;
-            $caps = $type->capabilities();
-            $columns[] = new Column(
-                name: $name,
-                type: $type->id(),
-                label: wp_kses($col->label, ['span' => ['class' => true, 'title' => true], 'strong' => [], 'em' => [], 'br' => []]),
-                width: is_numeric($col->width) ? (string) $col->width : '',
-                widthUnit: $col->widthUnit,
-                sort: $col->sort && $caps['sort'],
-                search: $col->search && $caps['search'],
-                export: $col->export && $caps['export'],
-                settings: $this->cleanSettings($type, $col->settings),
-            );
+            $columns[] = ColumnSanitizer::sanitize($col, $type, $name);
         }
         $in = (array) ($req['settings'] ?? []);
         $settings = [];
@@ -240,31 +231,5 @@ final class AjaxController
             $r[$slug] = translate_user_role($def['name']);
         }
         return $r;
-    }
-
-    /**
-     * 型が宣言した設定項目だけを、型に応じてサニタイズして残す。
-     * @param array<string,mixed> $in
-     * @return array<string,mixed>
-     */
-    private function cleanSettings(ColumnType $type, array $in): array
-    {
-        $out = [];
-        foreach ($type->fields() as $f) {
-            if (!array_key_exists($f['name'], $in)) {
-                continue;
-            }
-            $v = $in[$f['name']];
-            $out[$f['name']] = match ($f['type']) {
-                'number' => (int) $v,
-                'checkbox' => (bool) $v,
-                'select' => isset($f['options'][(string) $v]) ? (string) $v : (string) ($f['default'] ?? ''),
-                default => sanitize_text_field((string) $v),
-            };
-        }
-        if (!empty($in['edit'])) {
-            $out['edit'] = true;
-        }
-        return $out;
     }
 }

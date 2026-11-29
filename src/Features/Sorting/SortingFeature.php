@@ -7,6 +7,8 @@ use LimeColumns\Container;
 use LimeColumns\Context;
 use LimeColumns\Contracts\Feature;
 
+defined('ABSPATH') || exit;
+
 /** 列クリックによる並び替えをクエリへ反映する。 */
 final class SortingFeature implements Feature
 {

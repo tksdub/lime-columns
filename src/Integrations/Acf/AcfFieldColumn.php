@@ -5,11 +5,15 @@ namespace LimeColumns\Integrations\Acf;
 
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
+use LimeColumns\Contracts\RestrictedSearch;
 use LimeColumns\Formatter\Format;
+use LimeColumns\Support\Access;
 use LimeColumns\Support\SearchClause;
 
+defined('ABSPATH') || exit;
+
 /** ACFフィールドの値を、フィールド型に応じて整形して表示する。 */
-final class AcfFieldColumn extends AbstractColumnType
+final class AcfFieldColumn extends AbstractColumnType implements RestrictedSearch
 {
     public function __construct(private readonly string $object = 'post')
     {
@@ -26,6 +30,9 @@ final class AcfFieldColumn extends AbstractColumnType
         $options = [];
         foreach (acf_get_field_groups() as $group) {
             foreach ((array) acf_get_fields($group['key']) as $f) {
+                if (($f['type'] ?? '') === 'password') {
+                    continue;
+                }
                 $options[$f['key']] = sprintf('%s › %s (%s)', $group['title'], $f['label'], $f['name']);
             }
         }
@@ -61,7 +68,7 @@ final class AcfFieldColumn extends AbstractColumnType
         $out = [];
         foreach ($groups as $group) {
             foreach ((array) acf_get_fields($group['key']) as $f) {
-                if (in_array($f['type'], ['tab', 'message', 'accordion'], true)) {
+                if (in_array($f['type'], ['tab', 'message', 'accordion', 'password'], true)) {
                     continue;
                 }
                 $out[] = ['key' => (string) $f['key'], 'label' => (string) $f['label'], 'group' => (string) $group['title']];
@@ -80,7 +87,8 @@ final class AcfFieldColumn extends AbstractColumnType
     {
         $key = (string) $column->setting('field_key', '');
         $f = $key !== '' ? acf_get_field($key) : null;
-        return is_array($f) ? $f : null;
+        // パスワード項目は、表示・検索・並び替え・出力のいずれの対象にもしない。
+        return is_array($f) && ($f['type'] ?? '') !== 'password' ? $f : null;
     }
 
     public function sortArgs(Column $column): ?array
@@ -117,7 +125,7 @@ final class AcfFieldColumn extends AbstractColumnType
     public function value(Column $column, int $id): string
     {
         $f = $this->field($column);
-        if (!$f) {
+        if (!$f || ($this->object === 'post' && !Access::canViewContent($id))) {
             return '';
         }
         $raw = get_field($f['key'], $this->ref($id), false);
@@ -127,7 +135,24 @@ final class AcfFieldColumn extends AbstractColumnType
                 is_array($raw) ? $raw : []
             ), static fn ($v) => $v !== ''));
         }
+        if ($f['type'] === 'group' || $f['type'] === 'clone') {
+            $raw = $this->withoutPasswords($f, $raw);
+        }
         return $this->scalar($column, $f, $raw);
+    }
+
+    /** グループ・クローン項目の値から、パスワードのサブ項目を取り除く。 */
+    private function withoutPasswords(array $field, mixed $raw): mixed
+    {
+        if (!is_array($raw)) {
+            return $raw;
+        }
+        foreach ((array) ($field['sub_fields'] ?? []) as $s) {
+            if (($s['type'] ?? '') === 'password') {
+                unset($raw[$s['key'] ?? ''], $raw[$s['name'] ?? ''], $raw[$s['__key'] ?? ''], $raw[$s['_name'] ?? '']);
+            }
+        }
+        return $raw;
     }
 
     /** @return array<string,mixed> */
@@ -148,6 +173,8 @@ final class AcfFieldColumn extends AbstractColumnType
             return '';
         }
         switch ($f['type'] ?? 'text') {
+            case 'password':
+                return '';
             case 'date_picker':
             case 'date_time_picker':
                 return Format::date((string) $raw, (string) $column->setting('date_mode', 'acf'), (string) $column->setting('date_format', ''));
@@ -162,11 +189,15 @@ final class AcfFieldColumn extends AbstractColumnType
             case 'file':
             case 'image':
                 $aid = is_array($raw) ? (int) ($raw['ID'] ?? 0) : (int) $raw;
-                return $aid ? (string) basename((string) get_attached_file($aid)) : '';
+                return $aid && Access::canRead($aid) ? (string) basename((string) get_attached_file($aid)) : '';
             case 'post_object':
             case 'relationship':
             case 'page_link':
-                return implode(', ', array_map(static fn ($p) => get_the_title(is_object($p) ? $p->ID : (int) $p), (array) $raw));
+                // 閲覧できない投稿（非公開など）のタイトルは出さない。
+                return implode(', ', array_filter(array_map(static function ($p): string {
+                    $pid = is_object($p) ? (int) $p->ID : (int) $p;
+                    return $pid && Access::canRead($pid) ? (string) get_the_title($pid) : '';
+                }, (array) $raw), static fn (string $t) => $t !== ''));
             case 'user':
                 return implode(', ', array_map(static fn ($u) => (string) (get_userdata(is_array($u) ? (int) $u['ID'] : (int) $u)->display_name ?? ''), (array) $raw));
             default:

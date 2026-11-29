@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns\Contracts;
 
+defined('ABSPATH') || exit;
+
 /** 一覧画面（投稿タイプ別の投稿一覧、ユーザー一覧など）の抽象。 */
 interface ListScreen
 {

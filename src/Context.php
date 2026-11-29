@@ -9,6 +9,8 @@ use LimeColumns\Contracts\ColumnType;
 use LimeColumns\Contracts\ListScreen;
 use LimeColumns\Storage\ColumnSet;
 
+defined('ABSPATH') || exit;
+
 /** 「どの一覧画面に、どの列セットを適用するか」を束ねた実行コンテキスト。 */
 final class Context
 {

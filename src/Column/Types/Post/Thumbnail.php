@@ -7,6 +7,8 @@ use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
 
+defined('ABSPATH') || exit;
+
 final class Thumbnail extends AbstractColumnType
 {
     /** 一覧用の小さな表示。画像は thumbnail を使い、表示幅だけ 60px に絞る。 */

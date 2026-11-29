@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns;
 
+defined('ABSPATH') || exit;
+
 /** composer 不要の最小 PSR-4 オートローダ（実行時依存ゼロにするため）。 */
 final class Autoloader
 {

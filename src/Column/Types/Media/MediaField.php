@@ -6,6 +6,8 @@ namespace LimeColumns\Column\Types\Media;
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 
+defined('ABSPATH') || exit;
+
 /** メディア（添付ファイル）の情報を出す列: ファイル名・サイズ・寸法・MIME タイプ・代替テキスト。 */
 final class MediaField extends AbstractColumnType
 {

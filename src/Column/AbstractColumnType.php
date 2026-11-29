@@ -7,6 +7,8 @@ use LimeColumns\Contracts\ColumnType;
 use LimeColumns\Contracts\ListScreen;
 use LimeColumns\Formatter\Format;
 
+defined('ABSPATH') || exit;
+
 /** 列タイプの共通実装。サブクラスは id/label/group と value() 程度を書けばよい。 */
 abstract class AbstractColumnType implements ColumnType
 {

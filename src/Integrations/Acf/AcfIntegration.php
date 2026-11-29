@@ -6,6 +6,8 @@ namespace LimeColumns\Integrations\Acf;
 use LimeColumns\Column\ColumnRegistry;
 use LimeColumns\Contracts\Integration;
 
+defined('ABSPATH') || exit;
+
 final class AcfIntegration implements Integration
 {
     public function id(): string { return 'acf'; }

@@ -6,6 +6,8 @@ namespace LimeColumns\ListScreen;
 use LimeColumns\Contracts\Integration;
 use LimeColumns\Contracts\ListScreen;
 
+defined('ABSPATH') || exit;
+
 final class ListScreenRegistry
 {
     /** @var array<string, ListScreen>|null */

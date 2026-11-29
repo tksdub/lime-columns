@@ -6,6 +6,9 @@ namespace LimeColumns\Column\Types\Post;
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
+use LimeColumns\Support\Access;
+
+defined('ABSPATH') || exit;
 
 /** 投稿テーブルの単純なプロパティを出す列（ID・スラッグ・ステータス・更新日・抜粋・本文）。 */
 final class PostField extends AbstractColumnType
@@ -72,7 +75,7 @@ final class PostField extends AbstractColumnType
     public function value(Column $column, int $id): string
     {
         $post = get_post($id);
-        if (!$post) {
+        if (!$post || (in_array($this->kind, ['excerpt', 'content'], true) && !Access::canViewContent($id))) {
             return '';
         }
         $prop = self::DEFS[$this->kind][0];

@@ -5,6 +5,8 @@ namespace LimeColumns\Storage;
 
 use LimeColumns\Column\Column;
 
+defined('ABSPATH') || exit;
+
 final class ColumnSetRepository
 {
     /** @var array<string, ColumnSet|null> */

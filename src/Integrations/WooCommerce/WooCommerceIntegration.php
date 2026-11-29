@@ -7,6 +7,8 @@ use LimeColumns\Column\ColumnRegistry;
 use LimeColumns\Contracts\Integration;
 use LimeColumns\ListScreen\PostListScreen;
 
+defined('ABSPATH') || exit;
+
 /** WooCommerce の商品一覧向けの列タイプと、商品一覧の標準列（画像・商品名）を提供する。 */
 final class WooCommerceIntegration implements Integration
 {

@@ -5,6 +5,8 @@ namespace LimeColumns\Column\Types\Media;
 
 use LimeColumns\Column\Types\Post\NativePostColumn;
 
+defined('ABSPATH') || exit;
+
 /** WP標準の「添付先」列（そのファイルを添付した投稿）。メディア一覧専用。 */
 final class UploadedTo extends NativePostColumn
 {

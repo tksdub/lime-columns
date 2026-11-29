@@ -6,6 +6,8 @@ namespace LimeColumns\Column\Types\Post;
 use LimeColumns\Column\Column;
 use LimeColumns\Support\SearchClause;
 
+defined('ABSPATH') || exit;
+
 final class Author extends NativePostColumn
 {
     public function id(): string { return 'author'; }

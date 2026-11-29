@@ -7,6 +7,9 @@ use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Contracts\ListScreen;
 use LimeColumns\Formatter\Format;
+use LimeColumns\Support\Access;
+
+defined('ABSPATH') || exit;
 
 /** 商品の情報を出す列: 価格・通常価格・セール価格・SKU・在庫数・在庫状態・商品タイプ・おすすめ。値は WooCommerce の公開 API から取る。 */
 final class ProductField extends AbstractColumnType
@@ -66,7 +69,7 @@ final class ProductField extends AbstractColumnType
     /** CSV 等で使う値。価格は数値のまま、状態・タイプは表示名にする。 */
     public function value(Column $column, int $id): string
     {
-        $p = wc_get_product($id);
+        $p = Access::canRead($id) ? wc_get_product($id) : null;
         if (!$p instanceof \WC_Product) {
             return '';
         }
@@ -84,14 +87,14 @@ final class ProductField extends AbstractColumnType
 
     public function render(Column $column, int $id): string
     {
-        $p = wc_get_product($id);
+        $p = Access::canRead($id) ? wc_get_product($id) : null;
         if ($p instanceof \WC_Product && $this->kind === 'price') {
-            $html = $p->get_price_html(); // WooCommerce が整形・エスケープ済み（セール時は元の価格を打ち消し線で併記）
-            return $html !== '' ? $html : Format::EMPTY_HTML;
+            $html = $p->get_price_html(); // セール時は元の価格を打ち消し線で併記する
+            return $html !== '' ? wp_kses($html, Format::allowedHtml()) : Format::EMPTY_HTML;
         }
         if ($p instanceof \WC_Product && in_array($this->kind, ['regular_price', 'sale_price'], true)) {
             $v = $this->value($column, $id);
-            return $v === '' ? Format::EMPTY_HTML : wc_price((float) $v);
+            return $v === '' ? Format::EMPTY_HTML : wp_kses(wc_price((float) $v), Format::allowedHtml());
         }
         return parent::render($column, $id);
     }

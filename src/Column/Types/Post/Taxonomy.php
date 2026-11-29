@@ -8,6 +8,8 @@ use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
 use LimeColumns\Support\SearchClause;
 
+defined('ABSPATH') || exit;
+
 final class Taxonomy extends AbstractColumnType
 {
     public function id(): string { return 'taxonomy'; }

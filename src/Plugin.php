@@ -4,7 +4,6 @@ declare(strict_types=1);
 namespace LimeColumns;
 
 use LimeColumns\Admin\AjaxController;
-use LimeColumns\Admin\RestController;
 use LimeColumns\Admin\SettingsPage;
 use LimeColumns\Admin\Tools\AcpImporter;
 use LimeColumns\Column\ColumnRegistry;
@@ -18,12 +17,16 @@ use LimeColumns\ListScreen\ListScreenRegistry;
 use LimeColumns\Storage\ColumnSetRepository;
 use LimeColumns\Storage\Schema;
 
+defined('ABSPATH') || exit;
+
 /** 起動点。サービス登録と、機能・連携の組み立てだけを行う。 */
 final class Plugin
 {
     private static ?self $instance = null;
     private Container $c;
     private bool $booted = false;
+    /** @var array<string,true> 列設定を適用済みの画面 */
+    private array $applied = [];
 
     public static function instance(): self
     {
@@ -62,10 +65,10 @@ final class Plugin
 
         (new SettingsPage())->register();
         (new AjaxController($this->c))->register();
-        (new RestController($this->c))->register();
 
         if (is_admin()) {
             add_action('current_screen', [$this, 'onCurrentScreen'], 5);
+            add_action('wp_ajax_inline-save', [$this, 'onInlineSave'], 0); // WordPress 本体の処理（優先度 1）より先に適用する
             add_action('admin_notices', [$this, 'coexistNotice']);
         }
 
@@ -90,8 +93,33 @@ final class Plugin
         }
         $ctx = $this->c->get('resolver')->fromScreen($screen);
         if ($ctx) {
-            do_action('lime_columns/context_ready', $ctx);
+            $this->applyContext($ctx);
         }
+    }
+
+    /** クイック編集は、画面を開かずに行を描き直すので、ここで同じ列設定を適用する。 */
+    public function onInlineSave(): void
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- 表示する列を決めるだけ。権限と nonce の確認、保存は WordPress 本体が行う
+        $postType = isset($_POST['post_type']) && is_string($_POST['post_type']) ? sanitize_key(wp_unslash($_POST['post_type'])) : '';
+        if ($postType === '' || !self::appliesToLists()) {
+            return;
+        }
+        $ctx = $this->c->get('resolver')->fromKey('post:' . $postType);
+        if ($ctx) {
+            $this->applyContext($ctx);
+        }
+    }
+
+    /** 同じ画面の列設定は、1 回のリクエストで 1 度だけ適用する（セルの二重出力を防ぐ）。 */
+    private function applyContext(Context $ctx): void
+    {
+        $key = $ctx->screen->key();
+        if (isset($this->applied[$key])) {
+            return;
+        }
+        $this->applied[$key] = true;
+        do_action('lime_columns/context_ready', $ctx);
     }
 
     public function coexistNotice(): void

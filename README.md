@@ -16,7 +16,7 @@ Lime Columns is written from scratch. It does not reuse any code or assets from 
 - **Sorting** — sort by any sortable column, including meta values (empty values always sort last, and rows are never dropped).
 - **Search** — works with the native WordPress search box; there is no separate search form to learn. Include selected columns in the built-in search: custom field / ACF values, the names of related items in ACF fields, author names (display name and login), taxonomy term names and product SKUs. A **Search in** drop-down next to the search box narrows the search to all columns, the standard fields only, or a single column. Available on post, product and media list tables.
 - **Default sort** — set the initial order per list screen.
-- **CSV export** — export exactly what the list shows, using the same query and filters.
+- **CSV export** — export the list using the same query and filters. Only posts you are allowed to read are exported, and users who cannot edit others' posts export only their own.
 - **Role restriction** — apply a configuration only to selected roles.
 - **ACF integration** — every field of the field groups that apply to a screen is offered directly in the column-type list, with formatting per field type (dates, selects, files, relationships, repeaters, …). Post object, relationship, page link, user and taxonomy fields can be searched by the name of the related item.
 - **WooCommerce integration** — columns for the product list: image, product name, price, regular price, sale price, SKU, stock quantity, stock status, product type and featured. Prices, SKU and stock columns are sortable, and SKU is searchable. The order and coupon lists are not supported yet.

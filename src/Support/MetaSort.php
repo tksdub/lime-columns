@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns\Support;
 
+defined('ABSPATH') || exit;
+
 /**
  * meta_key での並び替えを「相関サブクエリ」の ORDER BY へ変換する。
  *

@@ -6,6 +6,9 @@ namespace LimeColumns\Column\Types\Common;
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Formatter\Format;
+use LimeColumns\Support\Access;
+
+defined('ABSPATH') || exit;
 
 /** 任意のメタキー（カスタムフィールド）を表示。投稿・ユーザー共通。 */
 final class CustomField extends AbstractColumnType
@@ -52,7 +55,7 @@ final class CustomField extends AbstractColumnType
     public function value(Column $column, int $id): string
     {
         $key = (string) $column->setting('meta_key', '');
-        if ($key === '') {
+        if ($key === '' || ($this->object === 'post' && !Access::canViewContent($id))) {
             return '';
         }
         $raw = $this->object === 'user' ? get_user_meta($id, $key, true) : get_post_meta($id, $key, true);
@@ -68,7 +71,7 @@ final class CustomField extends AbstractColumnType
         return match ((string) $column->setting('field_type', 'text')) {
             'date' => Format::date($raw, (string) $column->setting('date_mode', 'wp'), (string) $column->setting('date_format', '')),
             'boolean' => $raw === '' ? '' : ($raw ? __('Yes', 'lime-columns') : __('No', 'lime-columns')),
-            'image' => $raw !== '' ? (string) wp_get_attachment_url((int) $raw) : '',
+            'image' => $raw !== '' && Access::canRead((int) $raw) ? (string) wp_get_attachment_url((int) $raw) : '',
             'text' => ($w = (int) $column->setting('words', 0)) > 0 ? Format::words($raw, $w) : $raw,
             default => $raw,
         };

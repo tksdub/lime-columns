@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns\Admin;
 
+defined('ABSPATH') || exit;
+
 /** 設定 > Lime Columns。UIは assets/js/settings.js（ビルド不要のESモジュール）。 */
 final class SettingsPage
 {

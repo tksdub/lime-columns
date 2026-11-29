@@ -5,6 +5,8 @@ namespace LimeColumns\Integrations\WooCommerce;
 
 use LimeColumns\ListScreen\PostListScreen;
 
+defined('ABSPATH') || exit;
+
 /** WooCommerce の商品一覧。標準の列は、画像（thumb）・商品名（name）・日付（date）。 */
 final class ProductListScreen extends PostListScreen
 {

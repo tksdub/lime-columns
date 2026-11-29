@@ -8,6 +8,8 @@ use LimeColumns\Context;
 use LimeColumns\ContextResolver;
 use LimeColumns\Contracts\Feature;
 
+defined('ABSPATH') || exit;
+
 /** 現在の一覧の絞り込み・並び順を維持したまま、列定義どおりにCSVを出力する。 */
 final class ExportFeature implements Feature
 {
@@ -60,7 +62,7 @@ final class ExportFeature implements Feature
         header('Content-Disposition: attachment; filename="' . sanitize_file_name(str_replace(':', '-', $key) . '-' . wp_date('Ymd-His') . '.csv') . '"');
         $out = fopen('php://output', 'w');
         fwrite($out, "\xEF\xBB\xBF"); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- php://output へのCSVストリーム出力。Excel向けUTF-8 BOM
-        fputcsv($out, array_map(fn ($c) => $this->plain($c->label) ?: $c->name, $cols), ',', '"', '');
+        fputcsv($out, array_map(fn ($c) => $this->safe($this->plain($c->label) ?: $c->name), $cols), ',', '"', '');
         foreach ($ids as $id) {
             $row = [];
             foreach ($cols as $c) {

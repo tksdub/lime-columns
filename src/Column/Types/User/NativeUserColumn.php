@@ -6,6 +6,8 @@ namespace LimeColumns\Column\Types\User;
 use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 
+defined('ABSPATH') || exit;
+
 /** WP標準のユーザー列（username/name/email/role/posts）。描画はWPに任せる。 */
 final class NativeUserColumn extends AbstractColumnType
 {

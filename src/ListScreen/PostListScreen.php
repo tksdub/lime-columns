@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 namespace LimeColumns\ListScreen;
 
+use LimeColumns\Formatter\Format;
+
+defined('ABSPATH') || exit;
+
 /** 投稿タイプ別の投稿一覧（edit.php?post_type=...）。 */
 class PostListScreen extends WpQueryListScreen
 {
@@ -35,7 +39,7 @@ class PostListScreen extends WpQueryListScreen
         add_action("manage_{$this->postType->name}_posts_custom_column", static function ($column, $postId) use ($render): void {
             $html = $render((string) $column, (int) $postId);
             if ($html !== null) {
-                echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- 列タイプ側でエスケープ済み
+                echo wp_kses($html, Format::allowedHtml());
             }
         }, 10, 2);
     }
@@ -58,10 +62,14 @@ class PostListScreen extends WpQueryListScreen
     {
         $pto = $this->postType;
         $status = isset($request['post_status']) ? sanitize_key((string) $request['post_status']) : '';
+        if ($status !== '' && get_post_status_object($status) === null) {
+            $status = ''; // 登録されていない状態（any など）は受け付けない
+        }
         $args = [
             'post_type' => $pto->name,
             'post_status' => ($status === '' || $status === 'all') ? array_values(get_post_stati(['show_in_admin_all_list' => true])) : $status,
             'fields' => 'ids',
+            'perm' => 'readable',
             'posts_per_page' => -1,
             'no_found_rows' => true,
             'lime_columns_list' => $this->key(),
@@ -85,7 +93,7 @@ class PostListScreen extends WpQueryListScreen
         if ($args['orderby'] === '') {
             unset($args['orderby'], $args['order']);
         }
-        return array_map('intval', (new \WP_Query($args))->posts);
+        return $this->readableIds((new \WP_Query($args))->posts);
     }
 
     public function attachToolbar(callable $print): void

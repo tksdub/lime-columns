@@ -7,9 +7,14 @@ use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Support\SearchClause;
 
+defined('ABSPATH') || exit;
+
 /** 投稿者を任意のプロパティ（ログイン名等）で表示する列。 */
 final class AuthorDisplay extends AbstractColumnType
 {
+    private const PROPERTIES = ['display_name', 'user_login', 'user_email', 'nickname', 'ID'];
+    private const PRIVATE_PROPERTIES = ['user_login', 'user_email'];
+
     public function id(): string { return 'author_display'; }
     public function label(): string { return __('Author (custom display)', 'lime-columns'); }
     protected function objectTypes(): array { return ['post', 'media']; }
@@ -32,7 +37,18 @@ final class AuthorDisplay extends AbstractColumnType
     {
         $uid = (int) get_post_field('post_author', $id);
         $user = $uid ? get_userdata($uid) : false;
-        return $user ? (string) $user->{(string) $column->setting('property', 'display_name')} : '';
+        if (!$user) {
+            return '';
+        }
+        $property = (string) $column->setting('property', 'display_name');
+        if (!in_array($property, self::PROPERTIES, true)) {
+            $property = 'display_name'; // 保存値がどうであれ、決めた項目以外（パスワードなど）は出さない
+        }
+        // メールアドレスとログイン名は、ユーザーを管理できる人と本人にだけ出す。
+        if (in_array($property, self::PRIVATE_PROPERTIES, true) && !current_user_can('list_users') && !current_user_can('edit_user', $uid)) {
+            return '';
+        }
+        return (string) $user->{$property};
     }
 
     public function render(Column $column, int $id): string

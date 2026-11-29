@@ -7,6 +7,8 @@ use LimeColumns\Container;
 use LimeColumns\Context;
 use LimeColumns\Contracts\Feature;
 
+defined('ABSPATH') || exit;
+
 /** 列の追加・順序・ラベル・幅・セル描画。 */
 final class DisplayFeature implements Feature
 {

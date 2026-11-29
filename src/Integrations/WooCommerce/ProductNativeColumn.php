@@ -7,6 +7,8 @@ use LimeColumns\Column\AbstractColumnType;
 use LimeColumns\Column\Column;
 use LimeColumns\Contracts\ListScreen;
 
+defined('ABSPATH') || exit;
+
 /** WooCommerce が商品一覧に追加する標準の列（画像・商品名）。描画は WooCommerce に任せ、ラベル・順序・幅のみ管理する。 */
 final class ProductNativeColumn extends AbstractColumnType
 {

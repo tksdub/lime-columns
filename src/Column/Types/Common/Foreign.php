@@ -5,6 +5,8 @@ namespace LimeColumns\Column\Types\Common;
 
 use LimeColumns\Column\AbstractColumnType;
 
+defined('ABSPATH') || exit;
+
 /**
  * 他プラグイン・テーマが追加した列をそのまま残すための列タイプ。
  * 列名は元の列キーと同一にし、描画・並び替えは元の実装に任せる。

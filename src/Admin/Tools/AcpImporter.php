@@ -8,6 +8,9 @@ use LimeColumns\Column\ColumnRegistry;
 use LimeColumns\ListScreen\ListScreenRegistry;
 use LimeColumns\Storage\ColumnSet;
 use LimeColumns\Storage\ColumnSetRepository;
+use LimeColumns\Support\ColumnSanitizer;
+
+defined('ABSPATH') || exit;
 
 /**
  * Admin Columns(Pro) が保存した一覧設定（{prefix}admin_columns）を Lime Columns 形式へ変換する。
@@ -25,6 +28,9 @@ final class AcpImporter
         'column-user_registered' => 'registered', 'column-user_id' => 'user_id',
         'column-user_url' => 'user_url', 'column-display_name' => 'display_name',
     ];
+
+    /** インポートの時点で未登録のこともある設定は、形式を確認して引き継ぐ。 */
+    private const KEEP = ['field_key' => '/^field_[A-Za-z0-9_]+$/', 'sub_field' => '/^field_[A-Za-z0-9_]+$/', 'taxonomy' => '/^[a-z0-9_\-]+$/'];
 
     public function __construct(
         private readonly ColumnSetRepository $repo,
@@ -86,8 +92,10 @@ final class AcpImporter
             $col = is_array($acp) ? $this->mapColumn($acp, $screen->objectType()) : null;
             $label = is_array($acp) ? wp_strip_all_tags((string) ($acp['label'] ?? '')) : '?';
             $type = is_array($acp) ? (string) ($acp['type'] ?? '?') : '?';
-            if ($col && $this->types->get($col->type)?->supports($screen)) {
-                $out[] = $col;
+            $colType = $col ? $this->types->get($col->type) : null;
+            if ($col && $colType?->supports($screen)) {
+                // インポート元の値は信用せず、設定画面の保存と同じ検査を通す。
+                $out[] = ColumnSanitizer::sanitize($col, $colType, $col->name, self::KEEP);
                 $r['mapped'][] = "{$type} → {$col->type} ({$label})";
             } else {
                 $r['unmapped'][] = "{$type} ({$label})";
@@ -101,11 +109,11 @@ final class AcpImporter
             $limeSettings['default_order'] = strtolower((string) ($settings['sorting_order'] ?? 'asc')) === 'desc' ? 'desc' : 'asc';
         }
         if (!empty($settings['roles']) && is_array($settings['roles'])) {
-            $limeSettings['roles'] = array_values($settings['roles']);
+            $limeSettings['roles'] = array_values(array_intersect(array_filter($settings['roles'], 'is_string'), array_keys(wp_roles()->roles)));
         }
 
         if (!$dryRun) {
-            $ok = $this->repo->save(new ColumnSet($key, $out, $limeSettings, (string) ($row['title'] ?? '')));
+            $ok = $this->repo->save(new ColumnSet($key, $out, $limeSettings, sanitize_text_field((string) ($row['title'] ?? ''))));
             $r['status'] = $ok ? 'imported' : 'error: save failed';
         } else {
             $r['status'] = 'dry-run ok';
@@ -165,7 +173,7 @@ final class AcpImporter
             $settings = $typeId === 'author_display' ? ['property' => $prop] : [];
         } elseif ($acpType === 'column-author_name') {
             $typeId = 'author_display';
-            $settings = ['property' => (string) ($a['display_author_as'] ?? 'display_name'), 'link' => (string) ($a['user_link_to'] ?? '') ?: 'none'];
+            $settings = ['property' => (string) ($a['display_author_as'] ?? 'display_name'), 'link' => in_array($a['user_link_to'] ?? '', ['edit_user', 'author_posts'], true) ? (string) $a['user_link_to'] : 'none'];
         } elseif ($acpType === 'column-latest_comment') {
             $typeId = 'latest_comment';
             $settings = ['property' => (string) ($a['comment_property_display'] ?? 'date'), 'date_format' => (string) ($a['date_format'] ?? 'Y-m-d H:i:s')];

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LimeColumns;
 
+defined('ABSPATH') || exit;
+
 /** 軽量DIコンテナ。ファクトリは初回取得時に1度だけ実行される。 */
 final class Container
 {

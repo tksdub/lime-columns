@@ -4,7 +4,10 @@ declare(strict_types=1);
 namespace LimeColumns\ListScreen;
 
 use LimeColumns\Contracts\ListScreen;
+use LimeColumns\Support\Access;
 use LimeColumns\Support\MetaSort;
+
+defined('ABSPATH') || exit;
 
 /**
  * WP_Query で一覧を作る画面（投稿一覧・メディア一覧）の共通部分。
@@ -62,6 +65,16 @@ abstract class WpQueryListScreen implements ListScreen
         foreach ($args as $k => $v) {
             $query->set((string) $k, $v);
         }
+    }
+
+    /**
+     * エクスポートの対象を、閲覧できる投稿だけにする。
+     * @param array<int|\WP_Post|string> $ids
+     * @return list<int>
+     */
+    protected function readableIds(array $ids): array
+    {
+        return array_values(array_filter(array_map('intval', $ids), [Access::class, 'canRead']));
     }
 
     public function searchTerm(object $query): string

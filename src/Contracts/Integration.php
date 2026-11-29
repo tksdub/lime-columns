@@ -5,6 +5,8 @@ namespace LimeColumns\Contracts;
 
 use LimeColumns\Column\ColumnRegistry;
 
+defined('ABSPATH') || exit;
+
 /** 他プラグインとの連携。available() が true のときだけ列タイプを登録する。 */
 interface Integration
 {

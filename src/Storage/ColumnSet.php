@@ -5,6 +5,8 @@ namespace LimeColumns\Storage;
 
 use LimeColumns\Column\Column;
 
+defined('ABSPATH') || exit;
+
 /** 1つの一覧画面に対する列セットと一覧設定。 */
 final class ColumnSet
 {

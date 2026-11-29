@@ -7,6 +7,8 @@ use LimeColumns\Container;
 use LimeColumns\Context;
 use LimeColumns\Contracts\Feature;
 
+defined('ABSPATH') || exit;
+
 /** 並び替え指定がないときの既定ソート（一覧設定 default_orderby / default_order）。 */
 final class DefaultSortFeature implements Feature
 {
