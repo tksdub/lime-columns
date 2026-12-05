@@ -1,17 +1,15 @@
-# Copyright (C) 2026 Takuma Shigematsu
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Lime Columns 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lime-columns\n"
-"POT-Creation-Date: 2026-11-25T11:51:08+00:00\n"
-"PO-Revision-Date: 2026-11-14 16:00+0900\n"
 "Last-Translator: LimeColumns contributors\n"
 "Language-Team: Japanese\n"
-"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-25T11:51:08+00:00\n"
+"PO-Revision-Date: 2026-11-14 16:00+0900\n"
+"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lime-columns\n"
@@ -28,12 +26,8 @@ msgstr ""
 
 #. Description of the plugin
 #: lime-columns.php
-msgid ""
-"A standalone plugin to freely configure the columns of admin list tables. "
-"Also works with the native search box. Made in Japan."
-msgstr ""
-"管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。純"
-"正の検索窓にも対応。日本産プラグイン。"
+msgid "A standalone plugin to freely configure the columns of admin list tables. Also works with the native search box. Made in Japan."
+msgstr "管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。純正の検索窓にも対応。日本産プラグイン。"
 
 #. Author of the plugin
 #: lime-columns.php
@@ -45,502 +39,582 @@ msgstr ""
 msgid "https://lime.co.jp"
 msgstr ""
 
-#: src/Admin/AjaxController.php:46
+#: src/Admin/AjaxController.php:48
 msgid "Sorry, you are not allowed to do that."
 msgstr "この操作を実行する権限がありません。"
 
-#: src/Admin/AjaxController.php:49
+#: src/Admin/AjaxController.php:51
 msgid "The link you followed has expired."
 msgstr "リンクの有効期限が切れています。ページを再読み込みしてください。"
 
-#: src/Admin/AjaxController.php:94 src/Admin/AjaxController.php:126
+#: src/Admin/AjaxController.php:97
+#: src/Admin/AjaxController.php:129
 msgid "Unknown list screen"
 msgstr "不明な一覧画面です。"
 
-#: src/Admin/AjaxController.php:181
+#: src/Admin/AjaxController.php:173
 msgid "Failed to save"
 msgstr "保存に失敗しました。"
 
-#: src/Admin/SettingsPage.php:46
+#: src/Admin/SettingsPage.php:48
 msgid "List screen"
 msgstr "一覧画面"
 
-#: src/Admin/SettingsPage.php:47
+#: src/Admin/SettingsPage.php:49
 msgid "Columns"
 msgstr "列"
 
-#: src/Admin/SettingsPage.php:48
+#: src/Admin/SettingsPage.php:50
 msgid "Add column"
 msgstr "列を追加"
 
-#: src/Admin/SettingsPage.php:49
+#: src/Admin/SettingsPage.php:51
 msgid "Save"
 msgstr "保存"
 
-#: src/Admin/SettingsPage.php:50
+#: src/Admin/SettingsPage.php:52
 msgid "Saved"
 msgstr "保存しました"
 
-#: src/Admin/SettingsPage.php:51
+#: src/Admin/SettingsPage.php:53
 msgid "Reset to default"
 msgstr "初期設定に戻す"
 
-#: src/Admin/SettingsPage.php:52
+#: src/Admin/SettingsPage.php:54
 msgid "Remove"
 msgstr "削除"
 
-#: src/Admin/SettingsPage.php:53
+#: src/Admin/SettingsPage.php:55
 msgid "Label"
 msgstr "ラベル"
 
-#: src/Admin/SettingsPage.php:54
+#: src/Admin/SettingsPage.php:56
 msgid "Width"
 msgstr "幅"
 
-#: src/Admin/SettingsPage.php:55
+#: src/Admin/SettingsPage.php:57
 msgid "Sortable"
 msgstr "並び替え可能"
 
-#: src/Admin/SettingsPage.php:56
+#: src/Admin/SettingsPage.php:58
 msgid "Searchable"
 msgstr "検索可能"
 
-#: src/Admin/SettingsPage.php:57
+#: src/Admin/SettingsPage.php:59
 msgid "Export (CSV)"
 msgstr "エクスポート（CSV）"
 
-#: src/Admin/SettingsPage.php:58
+#: src/Admin/SettingsPage.php:60
 msgid "Active"
 msgstr "有効"
 
-#: src/Admin/SettingsPage.php:59
+#: src/Admin/SettingsPage.php:61
 msgid "Inactive"
 msgstr "無効"
 
-#: src/Admin/SettingsPage.php:60
+#: src/Admin/SettingsPage.php:62
 msgid "Default sort"
 msgstr "既定の並び順"
 
-#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:63
+#: src/Column/Types/Post/AuthorDisplay.php:28
 msgid "None"
 msgstr "なし"
 
-#: src/Admin/SettingsPage.php:62
+#: src/Admin/SettingsPage.php:64
 msgid "Ascending"
 msgstr "昇順"
 
-#: src/Admin/SettingsPage.php:63
+#: src/Admin/SettingsPage.php:65
 msgid "Descending"
 msgstr "降順"
 
-#: src/Admin/SettingsPage.php:64
+#: src/Admin/SettingsPage.php:66
 msgid "Apply to roles (empty = everyone)"
 msgstr "適用するロール（空欄＝全員）"
 
-#: src/Admin/SettingsPage.php:65
+#: src/Admin/SettingsPage.php:67
 msgid "Import from Admin Columns"
 msgstr "Admin Columns からインポート"
 
-#: src/Admin/SettingsPage.php:66
+#: src/Admin/SettingsPage.php:68
 msgid "Preview (dry run)"
 msgstr "プレビュー（ドライラン）"
 
-#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:69
 msgid "Import"
 msgstr "インポート"
 
-#: src/Admin/SettingsPage.php:68
+#: src/Admin/SettingsPage.php:70
 msgid "Overwrite existing settings"
 msgstr "既存の設定を上書き"
 
-#: src/Admin/SettingsPage.php:69
+#: src/Admin/SettingsPage.php:71
 msgid "Choose a column type"
 msgstr "列タイプを選択"
 
-#: src/Admin/SettingsPage.php:70
+#: src/Admin/SettingsPage.php:72
 msgid "Reset this list to defaults?"
 msgstr "この一覧を初期設定に戻しますか？"
 
-#: src/Admin/SettingsPage.php:71
+#: src/Admin/SettingsPage.php:73
 msgid "Not configured"
 msgstr "未設定"
 
-#: src/Admin/SettingsPage.php:72
+#: src/Admin/SettingsPage.php:74
 msgid "Other plugins"
 msgstr "他のプラグイン"
 
-#: src/Admin/SettingsPage.php:73
+#: src/Admin/SettingsPage.php:75
 msgid "Close"
 msgstr "閉じる"
 
-#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:76
 msgid "Discard unsaved changes?"
 msgstr "保存されていない変更を破棄しますか？"
 
-#: src/Admin/SettingsPage.php:75
+#: src/Admin/SettingsPage.php:77
 msgid "Configured"
 msgstr "設定済み"
 
-#: src/Admin/SettingsPage.php:76
+#: src/Admin/SettingsPage.php:78
 msgid "Drag to reorder"
 msgstr "ドラッグして並び替え"
 
-#: src/Admin/SettingsPage.php:77
+#: src/Admin/SettingsPage.php:79
 msgid "Move up"
 msgstr "上へ移動"
 
-#: src/Admin/SettingsPage.php:78
+#: src/Admin/SettingsPage.php:80
 msgid "Move down"
 msgstr "下へ移動"
 
-#: src/Admin/SettingsPage.php:79
+#: src/Admin/SettingsPage.php:81
 msgid "Admin Columns table not found."
 msgstr "Admin Columns のテーブルが見つかりません。"
 
-#: src/Admin/SettingsPage.php:80
+#: src/Admin/SettingsPage.php:82
 msgid "Mapped"
 msgstr "変換可能"
 
-#: src/Admin/SettingsPage.php:81
+#: src/Admin/SettingsPage.php:83
 msgid "Unmapped"
 msgstr "変換不可"
 
-#: src/Admin/SettingsPage.php:82
+#: src/Admin/SettingsPage.php:84
 msgid "imported"
 msgstr "インポート済み"
 
-#: src/Admin/SettingsPage.php:83
+#: src/Admin/SettingsPage.php:85
 msgid "dry-run ok"
 msgstr "ドライラン成功"
 
-#: src/Admin/SettingsPage.php:84
+#: src/Admin/SettingsPage.php:86
 msgid "skipped: already configured (use overwrite)"
 msgstr "スキップ：設定済み（上書きを有効にしてください）"
 
-#: src/Admin/SettingsPage.php:85
+#: src/Admin/SettingsPage.php:87
 msgid "skipped: list screen not supported"
 msgstr "スキップ：未対応の一覧画面"
 
-#: src/Admin/SettingsPage.php:86
+#: src/Admin/SettingsPage.php:88
 msgid "error: save failed"
 msgstr "エラー：保存に失敗しました"
 
-#: src/Column/Types/Common/CustomField.php:18
+#: src/Column/Types/Common/CustomField.php:21
 msgid "Custom field"
 msgstr "カスタムフィールド"
 
-#: src/Column/Types/Common/CustomField.php:25
+#: src/Column/Types/Common/CustomField.php:28
 msgid "Meta key"
 msgstr "メタキー"
 
-#: src/Column/Types/Common/CustomField.php:26
+#: src/Column/Types/Common/CustomField.php:29
 msgid "Type"
 msgstr "タイプ"
 
-#: src/Column/Types/Common/CustomField.php:28
-#: src/Column/Types/Post/PostField.php:53
-#: src/Column/Types/User/UserField.php:40
-#: src/Integrations/Acf/AcfFieldColumn.php:35
+#: src/Column/Types/Common/CustomField.php:31
+#: src/Column/Types/Post/PostField.php:56
+#: src/Column/Types/User/UserField.php:42
+#: src/Integrations/Acf/AcfFieldColumn.php:42
 msgid "Date format"
 msgstr "日付の形式"
 
-#: src/Column/Types/Common/CustomField.php:30
-#: src/Column/Types/Post/LatestComment.php:21
-#: src/Column/Types/Post/PostField.php:55
-#: src/Column/Types/User/UserField.php:42
-#: src/Integrations/Acf/AcfFieldColumn.php:37
+#: src/Column/Types/Common/CustomField.php:33
+#: src/Column/Types/Post/LatestComment.php:24
+#: src/Column/Types/Post/PostField.php:58
+#: src/Column/Types/User/UserField.php:44
+#: src/Integrations/Acf/AcfFieldColumn.php:44
 msgid "PHP date format"
 msgstr "PHP の日付フォーマット"
 
-#: src/Column/Types/Common/CustomField.php:31
+#: src/Column/Types/Common/CustomField.php:34
 msgid "Word limit (0 = none)"
 msgstr "単語数の上限（0＝制限なし）"
 
-#: src/Column/Types/Common/CustomField.php:70
-#: src/Integrations/Acf/AcfFieldColumn.php:155
-#: src/Integrations/WooCommerce/ProductField.php:81
+#: src/Column/Types/Common/CustomField.php:73
+#: src/Integrations/Acf/AcfFieldColumn.php:182
+#: src/Integrations/WooCommerce/ProductField.php:84
 msgid "Yes"
 msgstr "はい"
 
-#: src/Column/Types/Common/CustomField.php:70
-#: src/Integrations/Acf/AcfFieldColumn.php:155
-#: src/Integrations/WooCommerce/ProductField.php:81
+#: src/Column/Types/Common/CustomField.php:73
+#: src/Integrations/Acf/AcfFieldColumn.php:182
+#: src/Integrations/WooCommerce/ProductField.php:84
 msgid "No"
 msgstr "いいえ"
 
-#: src/Column/Types/Common/Foreign.php:15
+#: src/Column/Types/Common/Foreign.php:17
 msgid "Column from another plugin/theme"
 msgstr "他のプラグイン／テーマの列"
 
-#: src/Column/Types/Media/MediaField.php:26
+#: src/Column/Types/Media/MediaField.php:28
 msgid "File name"
 msgstr "ファイル名"
 
-#: src/Column/Types/Media/MediaField.php:27
+#: src/Column/Types/Media/MediaField.php:29
 msgid "File size"
 msgstr "ファイルサイズ"
 
-#: src/Column/Types/Media/MediaField.php:28
+#: src/Column/Types/Media/MediaField.php:30
 msgid "Dimensions"
 msgstr "寸法"
 
-#: src/Column/Types/Media/MediaField.php:29
+#: src/Column/Types/Media/MediaField.php:31
 msgid "MIME type"
 msgstr "MIME タイプ"
 
-#: src/Column/Types/Media/MediaField.php:30
+#: src/Column/Types/Media/MediaField.php:32
 msgid "Alt text"
 msgstr "代替テキスト"
 
-#: src/Column/Types/Media/UploadedTo.php:12
+#: src/Column/Types/Media/UploadedTo.php:14
 msgid "Uploaded to (WP default)"
 msgstr "添付先（WP標準）"
 
-#: src/Column/Types/Post/Author.php:12
+#: src/Column/Types/Post/Author.php:14
 msgid "Author (WP default)"
 msgstr "投稿者（WP標準）"
 
-#: src/Column/Types/Post/AuthorDisplay.php:14
+#: src/Column/Types/Post/AuthorDisplay.php:19
 msgid "Author (custom display)"
 msgstr "投稿者（カスタム表示）"
 
-#: src/Column/Types/Post/AuthorDisplay.php:20
+#: src/Column/Types/Post/AuthorDisplay.php:25
 msgid "Display as"
 msgstr "表示形式"
 
-#: src/Column/Types/Post/AuthorDisplay.php:22
+#: src/Column/Types/Post/AuthorDisplay.php:27
 msgid "Link to"
 msgstr "リンク先"
 
-#: src/Column/Types/Post/Comments.php:9
+#: src/Column/Types/Post/Comments.php:11
 msgid "Comments (WP default)"
 msgstr "コメント（WP標準）"
 
-#: src/Column/Types/Post/Date.php:9
+#: src/Column/Types/Post/Date.php:11
 msgid "Date (WP default)"
 msgstr "日付（WP標準）"
 
-#: src/Column/Types/Post/LatestComment.php:14
+#: src/Column/Types/Post/LatestComment.php:17
 msgid "Latest comment"
 msgstr "最新コメント"
 
-#: src/Column/Types/Post/LatestComment.php:19
+#: src/Column/Types/Post/LatestComment.php:22
 msgid "Display"
 msgstr "表示"
 
-#: src/Column/Types/Post/PostField.php:40
+#: src/Column/Types/Post/PostField.php:43
 msgid "ID"
 msgstr "ID"
 
-#: src/Column/Types/Post/PostField.php:41
+#: src/Column/Types/Post/PostField.php:44
 msgid "Slug"
 msgstr "スラッグ"
 
-#: src/Column/Types/Post/PostField.php:42
+#: src/Column/Types/Post/PostField.php:45
 msgid "Status"
 msgstr "ステータス"
 
-#: src/Column/Types/Post/PostField.php:43
+#: src/Column/Types/Post/PostField.php:46
 msgid "Last modified"
 msgstr "最終更新日"
 
-#: src/Column/Types/Post/PostField.php:44
+#: src/Column/Types/Post/PostField.php:47
 msgid "Excerpt"
 msgstr "抜粋"
 
-#: src/Column/Types/Post/PostField.php:45
+#: src/Column/Types/Post/PostField.php:48
 msgid "Content"
 msgstr "本文"
 
-#: src/Column/Types/Post/PostField.php:58
+#: src/Column/Types/Post/PostField.php:61
 msgid "Word limit"
 msgstr "単語数の上限"
 
-#: src/Column/Types/Post/Taxonomy.php:14 src/Column/Types/Post/Taxonomy.php:22
+#: src/Column/Types/Post/Taxonomy.php:16
+#: src/Column/Types/Post/Taxonomy.php:24
 msgid "Taxonomy"
 msgstr "タクソノミー"
 
-#: src/Column/Types/Post/Thumbnail.php:17
+#: src/Column/Types/Post/Thumbnail.php:19
 msgid "Featured image"
 msgstr "アイキャッチ画像"
 
-#: src/Column/Types/Post/Thumbnail.php:21
+#: src/Column/Types/Post/Thumbnail.php:23
 msgid "Image size"
 msgstr "画像サイズ"
 
-#: src/Column/Types/Post/Title.php:9 src/ListScreen/PostListScreen.php:46
+#: src/Column/Types/Post/Title.php:11
+#: src/ListScreen/PostListScreen.php:50
 msgid "Title"
 msgstr "タイトル"
 
-#: src/Column/Types/User/NativeUserColumn.php:29
-#: src/ListScreen/UserListScreen.php:84
+#: src/Column/Types/User/NativeUserColumn.php:31
+#: src/ListScreen/UserListScreen.php:87
 msgid "Username"
 msgstr "ユーザー名"
 
-#: src/Column/Types/User/NativeUserColumn.php:30
-#: src/ListScreen/UserListScreen.php:84
+#: src/Column/Types/User/NativeUserColumn.php:32
+#: src/ListScreen/UserListScreen.php:87
 msgid "Name"
 msgstr "名前"
 
-#: src/Column/Types/User/NativeUserColumn.php:31
-#: src/ListScreen/UserListScreen.php:84
+#: src/Column/Types/Post/AuthorDisplay.php:26
+#: src/Column/Types/User/NativeUserColumn.php:33
+#: src/ListScreen/UserListScreen.php:87
 msgid "Email"
 msgstr "メールアドレス"
 
-#: src/Column/Types/User/NativeUserColumn.php:32
-#: src/ListScreen/UserListScreen.php:84
+#: src/Column/Types/User/NativeUserColumn.php:34
+#: src/ListScreen/UserListScreen.php:87
 msgid "Role"
 msgstr "ロール"
 
-#: src/Column/Types/User/NativeUserColumn.php:33
+#: src/Column/Types/User/NativeUserColumn.php:35
 msgid "Posts count (WP default)"
 msgstr "投稿数（WP標準）"
 
-#: src/Column/Types/User/UserField.php:28
+#: src/Column/Types/User/UserField.php:30
 msgid "User ID"
 msgstr "ユーザー ID"
 
-#: src/Column/Types/User/UserField.php:29
+#: src/Column/Types/User/UserField.php:31
 msgid "Registered"
 msgstr "登録日"
 
-#: src/Column/Types/User/UserField.php:30
+#: src/Column/Types/User/UserField.php:32
 msgid "Website"
 msgstr "ウェブサイト"
 
-#: src/Column/Types/User/UserField.php:31
+#: src/Column/Types/Post/AuthorDisplay.php:26
+#: src/Column/Types/User/UserField.php:33
 msgid "Display name"
 msgstr "表示名"
 
-#: src/Features/Export/ExportFeature.php:43
+#: src/Features/Export/ExportFeature.php:45
 msgid "Export CSV"
 msgstr "CSVをエクスポート"
 
-#: src/Features/Export/ExportFeature.php:52
+#: src/Features/Export/ExportFeature.php:54
 msgid "You are not allowed to export this list."
 msgstr "この一覧をエクスポートする権限がありません。"
 
-#: src/Features/Search/SearchFeature.php:129
+#: src/Features/Search/SearchFeature.php:136
 msgid "Search in"
 msgstr "検索対象"
 
-#: src/Features/Search/SearchFeature.php:131
+#: src/Features/Search/SearchFeature.php:138
 msgid "Search in: all"
 msgstr "検索対象: すべて"
 
-#: src/Features/Search/SearchFeature.php:132
+#: src/Features/Search/SearchFeature.php:139
 msgid "Standard (title, content)"
 msgstr "標準（タイトル・本文）"
 
-#: src/Formatter/Format.php:25
+#: src/Formatter/Format.php:39
 msgid "from now"
 msgstr "後"
 
-#: src/Formatter/Format.php:25
+#: src/Formatter/Format.php:39
 msgid "ago"
 msgstr "前"
 
-#: src/Integrations/Acf/AcfFieldColumn.php:19
-#: src/Integrations/Acf/AcfFieldColumn.php:33
+#: src/Integrations/Acf/AcfFieldColumn.php:23
+#: src/Integrations/Acf/AcfFieldColumn.php:40
 msgid "ACF field"
 msgstr "ACFフィールド"
 
-#: src/Integrations/Acf/AcfFieldColumn.php:34
+#: src/Integrations/Acf/AcfFieldColumn.php:41
 msgid "Repeater sub field key"
 msgstr "リピーターのサブフィールドキー"
 
-#: src/Integrations/WooCommerce/ProductField.php:28
+#: src/Integrations/WooCommerce/ProductField.php:31
 msgid "Price"
 msgstr "価格"
 
-#: src/Integrations/WooCommerce/ProductField.php:29
+#: src/Integrations/WooCommerce/ProductField.php:32
 msgid "Regular price"
 msgstr "通常価格"
 
-#: src/Integrations/WooCommerce/ProductField.php:30
+#: src/Integrations/WooCommerce/ProductField.php:33
 msgid "Sale price"
 msgstr "セール価格"
 
-#: src/Integrations/WooCommerce/ProductField.php:31
+#: src/Integrations/WooCommerce/ProductField.php:34
 msgid "SKU"
 msgstr "SKU"
 
-#: src/Integrations/WooCommerce/ProductField.php:32
+#: src/Integrations/WooCommerce/ProductField.php:35
 msgid "Stock quantity"
 msgstr "在庫数"
 
-#: src/Integrations/WooCommerce/ProductField.php:33
+#: src/Integrations/WooCommerce/ProductField.php:36
 msgid "Stock status"
 msgstr "在庫状態"
 
-#: src/Integrations/WooCommerce/ProductField.php:34
+#: src/Integrations/WooCommerce/ProductField.php:37
 msgid "Product type"
 msgstr "商品タイプ"
 
-#: src/Integrations/WooCommerce/ProductField.php:35
+#: src/Integrations/WooCommerce/ProductField.php:38
 msgid "Featured"
 msgstr "おすすめ"
 
-#: src/Integrations/WooCommerce/ProductListScreen.php:16
-#: src/Integrations/WooCommerce/ProductNativeColumn.php:21
+#: src/Integrations/WooCommerce/ProductListScreen.php:18
+#: src/Integrations/WooCommerce/ProductNativeColumn.php:23
 msgid "Image"
 msgstr "画像"
 
-#: src/Integrations/WooCommerce/ProductListScreen.php:17
-#: src/Integrations/WooCommerce/ProductNativeColumn.php:21
+#: src/Integrations/WooCommerce/ProductListScreen.php:19
+#: src/Integrations/WooCommerce/ProductNativeColumn.php:23
 msgid "Product name"
 msgstr "商品名"
 
-#: src/Integrations/WooCommerce/ProductListScreen.php:18
-#: src/ListScreen/MediaListScreen.php:43 src/ListScreen/PostListScreen.php:53
+#: src/Column/Types/Common/CustomField.php:30
+#: src/Column/Types/Post/LatestComment.php:23
+#: src/Integrations/WooCommerce/ProductListScreen.php:20
+#: src/ListScreen/MediaListScreen.php:47
+#: src/ListScreen/PostListScreen.php:57
 msgid "Date"
 msgstr "日付"
 
-#: src/ListScreen/MediaListScreen.php:13
+#: src/ListScreen/MediaListScreen.php:17
 msgid "Media Library"
 msgstr "メディアライブラリ"
 
-#: src/ListScreen/MediaListScreen.php:14
+#: src/ListScreen/MediaListScreen.php:18
 msgid "Media"
 msgstr "メディア"
 
-#: src/ListScreen/MediaListScreen.php:39
+#: src/ListScreen/MediaListScreen.php:43
 msgid "File"
 msgstr "ファイル"
 
-#: src/ListScreen/MediaListScreen.php:39 src/ListScreen/PostListScreen.php:48
+#: src/Column/Types/Post/LatestComment.php:23
+#: src/ListScreen/MediaListScreen.php:43
+#: src/ListScreen/PostListScreen.php:52
 msgid "Author"
 msgstr "投稿者"
 
-#: src/ListScreen/MediaListScreen.php:39
+#: src/ListScreen/MediaListScreen.php:43
 msgid "Uploaded to"
 msgstr "添付先"
 
-#: src/ListScreen/MediaListScreen.php:41 src/ListScreen/PostListScreen.php:51
+#: src/ListScreen/MediaListScreen.php:45
+#: src/ListScreen/PostListScreen.php:55
 msgid "Comments"
 msgstr "コメント"
 
-#: src/ListScreen/PostListScreen.php:19
+#: src/ListScreen/PostListScreen.php:23
 msgid "ACF menu"
 msgstr "ACFメニュー"
 
-#: src/ListScreen/PostListScreen.php:19
+#: src/ListScreen/PostListScreen.php:23
 msgid "Post types"
 msgstr "投稿タイプ"
 
-#: src/ListScreen/UserListScreen.php:14 src/ListScreen/UserListScreen.php:15
+#: src/ListScreen/UserListScreen.php:17
+#: src/ListScreen/UserListScreen.php:18
 msgid "Users"
 msgstr "ユーザー"
 
-#: src/ListScreen/UserListScreen.php:84
+#: src/ListScreen/UserListScreen.php:87
 msgid "Posts"
 msgstr "投稿"
 
-#: src/Plugin.php:104
-msgid ""
-"Admin Columns Pro is active, so Lime Columns is not applied to list screens. "
-"Deactivate it to switch over (settings and the importer remain available)."
-msgstr ""
-"Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。"
-"切り替えるには Admin Columns Pro を無効化してください（設定画面とインポート機"
-"能は引き続き使えます）。"
+#: src/Plugin.php:132
+msgid "Admin Columns Pro is active, so Lime Columns is not applied to list screens. Deactivate it to switch over (settings and the importer remain available)."
+msgstr "Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。切り替えるには Admin Columns Pro を無効化してください（設定画面とインポート機能は引き続き使えます）。"
+
+#: src/Column/Types/Common/CustomField.php:30
+msgid "Text"
+msgstr "テキスト"
+
+#: src/Column/Types/Common/CustomField.php:30
+msgid "Number"
+msgstr "数値"
+
+#: src/Column/Types/Common/CustomField.php:30
+msgid "Image (attachment ID)"
+msgstr "画像（添付ファイル ID）"
+
+#: src/Column/Types/Common/CustomField.php:30
+msgid "True/False"
+msgstr "真偽値"
+
+#: src/Column/Types/Common/CustomField.php:30
+msgid "Array (joined)"
+msgstr "配列（連結して表示）"
+
+#: src/Column/Types/Common/CustomField.php:32
+msgid "Date only"
+msgstr "日付のみ"
+
+#: src/Column/Types/Common/CustomField.php:32
+#: src/Column/Types/Post/PostField.php:57
+#: src/Column/Types/User/UserField.php:43
+#: src/Integrations/Acf/AcfFieldColumn.php:43
+msgid "Custom"
+msgstr "カスタム"
+
+#: src/Column/Types/Common/CustomField.php:32
+#: src/Column/Types/Post/PostField.php:57
+#: src/Column/Types/User/UserField.php:43
+#: src/Integrations/Acf/AcfFieldColumn.php:43
+msgid "Relative"
+msgstr "相対表示（○日前）"
+
+#: src/Column/Types/Post/AuthorDisplay.php:26
+msgid "User login"
+msgstr "ユーザー名"
+
+#: src/Column/Types/Post/AuthorDisplay.php:26
+msgid "Nickname"
+msgstr "ニックネーム"
+
+#: src/Column/Types/Post/AuthorDisplay.php:28
+msgid "Edit user"
+msgstr "ユーザー編集画面"
+
+#: src/Column/Types/Post/AuthorDisplay.php:28
+msgid "Posts by author"
+msgstr "投稿者の投稿一覧"
+
+#: src/Column/Types/Post/LatestComment.php:23
+msgid "Comment"
+msgstr "コメント"
+
+#. translators: %d: image width in pixels.
+#: src/Column/Types/Post/Thumbnail.php:24
+#, php-format
+msgid "small (%dpx)"
+msgstr "小（%dpx）"
+
+#: src/Integrations/Acf/AcfFieldColumn.php:43
+msgid "WordPress (date only)"
+msgstr "WordPress（日付のみ）"
+
+#: src/Integrations/Acf/AcfFieldColumn.php:43
+msgid "WordPress (date + time)"
+msgstr "WordPress（日付と時刻）"

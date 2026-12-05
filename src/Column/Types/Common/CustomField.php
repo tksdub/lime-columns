@@ -27,9 +27,9 @@ final class CustomField extends AbstractColumnType
         return [
             ['name' => 'meta_key', 'label' => __('Meta key', 'lime-columns'), 'type' => 'text'],
             ['name' => 'field_type', 'label' => __('Type', 'lime-columns'), 'type' => 'select', 'default' => 'text',
-                'options' => ['text' => 'Text', 'numeric' => 'Number', 'date' => 'Date', 'url' => 'URL', 'image' => 'Image (attachment ID)', 'boolean' => 'True/False', 'json' => 'Array (joined)']],
+                'options' => ['text' => __('Text', 'lime-columns'), 'numeric' => __('Number', 'lime-columns'), 'date' => __('Date', 'lime-columns'), 'url' => 'URL', 'image' => __('Image (attachment ID)', 'lime-columns'), 'boolean' => __('True/False', 'lime-columns'), 'json' => __('Array (joined)', 'lime-columns')]],
             ['name' => 'date_mode', 'label' => __('Date format', 'lime-columns'), 'type' => 'select', 'default' => 'wp', 'show_if' => ['field_type' => 'date'],
-                'options' => ['wp' => 'WordPress', 'acf' => 'Date only', 'custom' => 'Custom', 'diff' => 'Relative']],
+                'options' => ['wp' => 'WordPress', 'acf' => __('Date only', 'lime-columns'), 'custom' => __('Custom', 'lime-columns'), 'diff' => __('Relative', 'lime-columns')]],
             ['name' => 'date_format', 'label' => __('PHP date format', 'lime-columns'), 'type' => 'text', 'default' => 'Y-m-d', 'show_if' => ['date_mode' => 'custom']],
             ['name' => 'words', 'label' => __('Word limit (0 = none)', 'lime-columns'), 'type' => 'number', 'default' => 0, 'show_if' => ['field_type' => 'text']],
         ];

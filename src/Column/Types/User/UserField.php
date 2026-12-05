@@ -40,7 +40,7 @@ final class UserField extends AbstractColumnType
     {
         return $this->kind === 'registered' ? [
             ['name' => 'date_mode', 'label' => __('Date format', 'lime-columns'), 'type' => 'select', 'default' => 'wp',
-                'options' => ['wp' => 'WordPress', 'custom' => 'Custom', 'diff' => 'Relative']],
+                'options' => ['wp' => 'WordPress', 'custom' => __('Custom', 'lime-columns'), 'diff' => __('Relative', 'lime-columns')]],
             ['name' => 'date_format', 'label' => __('PHP date format', 'lime-columns'), 'type' => 'text', 'default' => 'Y-m-d', 'show_if' => ['date_mode' => 'custom']],
         ] : [];
     }

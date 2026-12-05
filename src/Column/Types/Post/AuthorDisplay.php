@@ -23,9 +23,9 @@ final class AuthorDisplay extends AbstractColumnType
     {
         return [
             ['name' => 'property', 'label' => __('Display as', 'lime-columns'), 'type' => 'select', 'default' => 'display_name',
-                'options' => ['display_name' => 'Display name', 'user_login' => 'User login', 'user_email' => 'Email', 'nickname' => 'Nickname', 'ID' => 'ID']],
+                'options' => ['display_name' => __('Display name', 'lime-columns'), 'user_login' => __('User login', 'lime-columns'), 'user_email' => __('Email', 'lime-columns'), 'nickname' => __('Nickname', 'lime-columns'), 'ID' => 'ID']],
             ['name' => 'link', 'label' => __('Link to', 'lime-columns'), 'type' => 'select', 'default' => 'edit_user',
-                'options' => ['none' => 'None', 'edit_user' => 'Edit user', 'author_posts' => 'Posts by author']],
+                'options' => ['none' => __('None', 'lime-columns'), 'edit_user' => __('Edit user', 'lime-columns'), 'author_posts' => __('Posts by author', 'lime-columns')]],
         ];
     }
 

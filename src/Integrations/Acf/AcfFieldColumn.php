@@ -40,7 +40,7 @@ final class AcfFieldColumn extends AbstractColumnType implements RestrictedSearc
             ['name' => 'field_key', 'label' => __('ACF field', 'lime-columns'), 'type' => 'select', 'options' => $options],
             ['name' => 'sub_field', 'label' => __('Repeater sub field key', 'lime-columns'), 'type' => 'text', 'help' => 'field_xxxx'],
             ['name' => 'date_mode', 'label' => __('Date format', 'lime-columns'), 'type' => 'select', 'default' => 'acf',
-                'options' => ['acf' => 'WordPress (date only)', 'wp' => 'WordPress (date + time)', 'custom' => 'Custom', 'diff' => 'Relative']],
+                'options' => ['acf' => __('WordPress (date only)', 'lime-columns'), 'wp' => __('WordPress (date + time)', 'lime-columns'), 'custom' => __('Custom', 'lime-columns'), 'diff' => __('Relative', 'lime-columns')]],
             ['name' => 'date_format', 'label' => __('PHP date format', 'lime-columns'), 'type' => 'text', 'default' => 'Y-m-d', 'show_if' => ['date_mode' => 'custom']],
         ];
     }

@@ -21,7 +21,7 @@ final class Thumbnail extends AbstractColumnType
     public function fields(): array
     {
         return [['name' => 'size', 'label' => __('Image size', 'lime-columns'), 'type' => 'select', 'default' => 'thumbnail',
-            'options' => [self::SMALL => sprintf('small (%dpx)', self::SMALL_WIDTH)]
+            'options' => [self::SMALL => sprintf(/* translators: %d: image width in pixels. */ __('small (%dpx)', 'lime-columns'), self::SMALL_WIDTH)]
                 + array_combine(get_intermediate_image_sizes(), get_intermediate_image_sizes())]];
     }
 
