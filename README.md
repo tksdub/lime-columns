@@ -1,5 +1,3 @@
-![Lime Columns Banner](assets/banner-1544x500.png)
-
 # Lime Columns
 
 **English** | [日本語](README.ja.md)
