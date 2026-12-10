@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: Lime Columns
+ * Plugin Name: Lime Columns – Custom Columns for Admin List Tables
  * Description: A standalone plugin to freely configure the columns of admin list tables. Also works with the native search box. Made in Japan.
  * Plugin URI: https://github.com/tksdub/lime-columns/
  * Author: Takuma Shigematsu@Lime
  * Author URI: https://lime.co.jp
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Text Domain: lime-columns
@@ -15,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('LIME_COLUMNS_VERSION', '0.1.0');
+define('LIME_COLUMNS_VERSION', '0.1.1');
 define('LIME_COLUMNS_FILE', __FILE__);
 define('LIME_COLUMNS_DIR', plugin_dir_path(__FILE__));
 define('LIME_COLUMNS_URL', plugin_dir_url(__FILE__));

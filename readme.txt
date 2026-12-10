@@ -1,10 +1,10 @@
-=== Lime Columns ===
+=== Lime Columns – Custom Columns for Admin List Tables ===
 Contributors: takuma227
 Tags: columns, list table, custom fields, acf, admin
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,10 +62,18 @@ Only its own settings are saved, in a dedicated database table. The importer rea
 
 == Changelog ==
 
+= 0.1.1 =
+* Drop-down options in the column settings are now translatable.
+* Updated the plugin name to describe what it does.
+* Tested up to WordPress 7.2.
+
 = 0.1.0 =
 * Initial release: column manager, post, media and user list tables, 34 column types, sorting, search, default sort, CSV export, role restriction, ACF integration, WooCommerce product list integration, Admin Columns importer.
 
 == Upgrade Notice ==
+
+= 0.1.1 =
+Column setting options can now be translated.
 
 = 0.1.0 =
 Initial release.

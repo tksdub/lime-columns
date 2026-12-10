@@ -14,11 +14,6 @@ msgstr ""
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lime-columns\n"
 
-#. Plugin Name of the plugin
-#: lime-columns.php
-msgid "Lime Columns"
-msgstr ""
-
 #. Plugin URI of the plugin
 #: lime-columns.php
 msgid "https://github.com/tksdub/lime-columns/"
@@ -618,3 +613,8 @@ msgstr "WordPress（日付のみ）"
 #: src/Integrations/Acf/AcfFieldColumn.php:43
 msgid "WordPress (date + time)"
 msgstr "WordPress（日付と時刻）"
+
+#. Plugin Name of the plugin
+#: lime-columns.php
+msgid "Lime Columns – Custom Columns for Admin List Tables"
+msgstr ""
