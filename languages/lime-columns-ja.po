@@ -22,7 +22,7 @@ msgstr ""
 #. Description of the plugin
 #: lime-columns.php
 msgid "A standalone plugin to freely configure the columns of admin list tables. Also works with the native search box. Made in Japan."
-msgstr "管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。純正の検索窓にも対応。日本産プラグイン。"
+msgstr "管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。標準の検索ボックスにも対応。日本産プラグイン。"
 
 #. Author of the plugin
 #: lime-columns.php
@@ -40,16 +40,16 @@ msgstr "この操作を実行する権限がありません。"
 
 #: src/Admin/AjaxController.php:51
 msgid "The link you followed has expired."
-msgstr "リンクの有効期限が切れています。ページを再読み込みしてください。"
+msgstr "リンクの有効期限が切れています。"
 
 #: src/Admin/AjaxController.php:97
 #: src/Admin/AjaxController.php:129
 msgid "Unknown list screen"
-msgstr "不明な一覧画面です。"
+msgstr "不明な一覧画面"
 
 #: src/Admin/AjaxController.php:173
 msgid "Failed to save"
-msgstr "保存に失敗しました。"
+msgstr "保存に失敗しました"
 
 #: src/Admin/SettingsPage.php:48
 msgid "List screen"
@@ -97,7 +97,7 @@ msgstr "検索可能"
 
 #: src/Admin/SettingsPage.php:59
 msgid "Export (CSV)"
-msgstr "エクスポート（CSV）"
+msgstr "エクスポート (CSV)"
 
 #: src/Admin/SettingsPage.php:60
 msgid "Active"
@@ -126,7 +126,7 @@ msgstr "降順"
 
 #: src/Admin/SettingsPage.php:66
 msgid "Apply to roles (empty = everyone)"
-msgstr "適用するロール（空欄＝全員）"
+msgstr "適用するロール (空欄の場合は全員)"
 
 #: src/Admin/SettingsPage.php:67
 msgid "Import from Admin Columns"
@@ -134,7 +134,7 @@ msgstr "Admin Columns からインポート"
 
 #: src/Admin/SettingsPage.php:68
 msgid "Preview (dry run)"
-msgstr "プレビュー（ドライラン）"
+msgstr "プレビュー (ドライラン)"
 
 #: src/Admin/SettingsPage.php:69
 msgid "Import"
@@ -150,7 +150,7 @@ msgstr "列タイプを選択"
 
 #: src/Admin/SettingsPage.php:72
 msgid "Reset this list to defaults?"
-msgstr "この一覧を初期設定に戻しますか？"
+msgstr "この一覧を初期設定に戻しますか ?"
 
 #: src/Admin/SettingsPage.php:73
 msgid "Not configured"
@@ -166,7 +166,7 @@ msgstr "閉じる"
 
 #: src/Admin/SettingsPage.php:76
 msgid "Discard unsaved changes?"
-msgstr "保存されていない変更を破棄しますか？"
+msgstr "保存されていない変更を破棄しますか ?"
 
 #: src/Admin/SettingsPage.php:77
 msgid "Configured"
@@ -206,15 +206,15 @@ msgstr "ドライラン成功"
 
 #: src/Admin/SettingsPage.php:86
 msgid "skipped: already configured (use overwrite)"
-msgstr "スキップ：設定済み（上書きを有効にしてください）"
+msgstr "スキップ: 設定済み (上書きを有効にしてください)"
 
 #: src/Admin/SettingsPage.php:87
 msgid "skipped: list screen not supported"
-msgstr "スキップ：未対応の一覧画面"
+msgstr "スキップ: 未対応の一覧画面"
 
 #: src/Admin/SettingsPage.php:88
 msgid "error: save failed"
-msgstr "エラー：保存に失敗しました"
+msgstr "エラー: 保存に失敗しました"
 
 #: src/Column/Types/Common/CustomField.php:21
 msgid "Custom field"
@@ -241,11 +241,11 @@ msgstr "日付の形式"
 #: src/Column/Types/User/UserField.php:44
 #: src/Integrations/Acf/AcfFieldColumn.php:44
 msgid "PHP date format"
-msgstr "PHP の日付フォーマット"
+msgstr "PHP の日付形式"
 
 #: src/Column/Types/Common/CustomField.php:34
 msgid "Word limit (0 = none)"
-msgstr "単語数の上限（0＝制限なし）"
+msgstr "単語数の上限 (0は制限なし)"
 
 #: src/Column/Types/Common/CustomField.php:73
 #: src/Integrations/Acf/AcfFieldColumn.php:182
@@ -261,7 +261,7 @@ msgstr "いいえ"
 
 #: src/Column/Types/Common/Foreign.php:17
 msgid "Column from another plugin/theme"
-msgstr "他のプラグイン／テーマの列"
+msgstr "他のプラグイン / テーマの列"
 
 #: src/Column/Types/Media/MediaField.php:28
 msgid "File name"
@@ -285,15 +285,15 @@ msgstr "代替テキスト"
 
 #: src/Column/Types/Media/UploadedTo.php:14
 msgid "Uploaded to (WP default)"
-msgstr "添付先（WP標準）"
+msgstr "添付先 (WP 標準)"
 
 #: src/Column/Types/Post/Author.php:14
 msgid "Author (WP default)"
-msgstr "投稿者（WP標準）"
+msgstr "投稿者 (WP 標準)"
 
 #: src/Column/Types/Post/AuthorDisplay.php:19
 msgid "Author (custom display)"
-msgstr "投稿者（カスタム表示）"
+msgstr "投稿者 (カスタム表示)"
 
 #: src/Column/Types/Post/AuthorDisplay.php:25
 msgid "Display as"
@@ -305,11 +305,11 @@ msgstr "リンク先"
 
 #: src/Column/Types/Post/Comments.php:11
 msgid "Comments (WP default)"
-msgstr "コメント（WP標準）"
+msgstr "コメント (WP 標準)"
 
 #: src/Column/Types/Post/Date.php:11
 msgid "Date (WP default)"
-msgstr "日付（WP標準）"
+msgstr "日付 (WP 標準)"
 
 #: src/Column/Types/Post/LatestComment.php:17
 msgid "Latest comment"
@@ -388,7 +388,7 @@ msgstr "ロール"
 
 #: src/Column/Types/User/NativeUserColumn.php:35
 msgid "Posts count (WP default)"
-msgstr "投稿数（WP標準）"
+msgstr "投稿数 (WP 標準)"
 
 #: src/Column/Types/User/UserField.php:30
 msgid "User ID"
@@ -409,7 +409,7 @@ msgstr "表示名"
 
 #: src/Features/Export/ExportFeature.php:45
 msgid "Export CSV"
-msgstr "CSVをエクスポート"
+msgstr "CSV をエクスポート"
 
 #: src/Features/Export/ExportFeature.php:54
 msgid "You are not allowed to export this list."
@@ -425,7 +425,7 @@ msgstr "検索対象: すべて"
 
 #: src/Features/Search/SearchFeature.php:139
 msgid "Standard (title, content)"
-msgstr "標準（タイトル・本文）"
+msgstr "標準 (タイトルと本文)"
 
 #: src/Formatter/Format.php:39
 msgid "from now"
@@ -438,7 +438,7 @@ msgstr "前"
 #: src/Integrations/Acf/AcfFieldColumn.php:23
 #: src/Integrations/Acf/AcfFieldColumn.php:40
 msgid "ACF field"
-msgstr "ACFフィールド"
+msgstr "ACF フィールド"
 
 #: src/Integrations/Acf/AcfFieldColumn.php:41
 msgid "Repeater sub field key"
@@ -523,7 +523,7 @@ msgstr "コメント"
 
 #: src/ListScreen/PostListScreen.php:23
 msgid "ACF menu"
-msgstr "ACFメニュー"
+msgstr "ACF メニュー"
 
 #: src/ListScreen/PostListScreen.php:23
 msgid "Post types"
@@ -540,7 +540,7 @@ msgstr "投稿"
 
 #: src/Plugin.php:132
 msgid "Admin Columns Pro is active, so Lime Columns is not applied to list screens. Deactivate it to switch over (settings and the importer remain available)."
-msgstr "Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。切り替えるには Admin Columns Pro を無効化してください（設定画面とインポート機能は引き続き使えます）。"
+msgstr "Admin Columns Pro が有効なため、Lime Columns は一覧画面に適用されていません。切り替えるには Admin Columns Pro を無効化してください (設定画面とインポート機能は引き続き使えます)。"
 
 #: src/Column/Types/Common/CustomField.php:30
 msgid "Text"
@@ -552,7 +552,7 @@ msgstr "数値"
 
 #: src/Column/Types/Common/CustomField.php:30
 msgid "Image (attachment ID)"
-msgstr "画像（添付ファイル ID）"
+msgstr "画像 (添付ファイル ID)"
 
 #: src/Column/Types/Common/CustomField.php:30
 msgid "True/False"
@@ -560,7 +560,7 @@ msgstr "真偽値"
 
 #: src/Column/Types/Common/CustomField.php:30
 msgid "Array (joined)"
-msgstr "配列（連結して表示）"
+msgstr "配列 (連結して表示)"
 
 #: src/Column/Types/Common/CustomField.php:32
 msgid "Date only"
@@ -578,7 +578,7 @@ msgstr "カスタム"
 #: src/Column/Types/User/UserField.php:43
 #: src/Integrations/Acf/AcfFieldColumn.php:43
 msgid "Relative"
-msgstr "相対表示（○日前）"
+msgstr "相対表示 (○日前)"
 
 #: src/Column/Types/Post/AuthorDisplay.php:26
 msgid "User login"
@@ -604,15 +604,15 @@ msgstr "コメント"
 #: src/Column/Types/Post/Thumbnail.php:24
 #, php-format
 msgid "small (%dpx)"
-msgstr "小（%dpx）"
+msgstr "小 (%dpx)"
 
 #: src/Integrations/Acf/AcfFieldColumn.php:43
 msgid "WordPress (date only)"
-msgstr "WordPress（日付のみ）"
+msgstr "WordPress (日付のみ)"
 
 #: src/Integrations/Acf/AcfFieldColumn.php:43
 msgid "WordPress (date + time)"
-msgstr "WordPress（日付と時刻）"
+msgstr "WordPress (日付と時刻)"
 
 #. Plugin Name of the plugin
 #: lime-columns.php
