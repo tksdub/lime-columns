@@ -2,7 +2,7 @@
 Contributors: takuma227
 Tags: columns, list table, custom fields, acf, admin
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.0
 License: GPLv2 or later
