@@ -22,7 +22,7 @@ msgstr ""
 #. Description of the plugin
 #: lime-columns.php
 msgid "A standalone plugin to freely configure the columns of admin list tables. Also works with the native search box. Made in Japan."
-msgstr "管理画面の一覧テーブルの列を自由に構成する、独立したカラム管理プラグイン。標準の検索ボックスにも対応。日本産プラグイン。"
+msgstr "管理画面の一覧テーブルの列を自由に構成できる、独立したプラグインです。標準の検索ボックスにも対応しています。日本製です。"
 
 #. Author of the plugin
 #: lime-columns.php
